@@ -38,8 +38,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @thanhnt-da
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Rà soát issue #4: so sánh năm quy tắc khái quát cho bảng 12 dòng và giữ quy tắc tuổi theo khoảng 10 năm (k = 3, l = 1), ghi nhóm vẫn lộ; tách `muc-dich.csv` thành 7 mục đích (thêm kỷ luật P6 và việc FaceCheck dùng ảnh huấn luyện mô hình P7, không có cơ sở); viết lại mục 3–5 của `dpia.md` (cách ít xâm phạm hơn cho quét mặt và GPS, SDK chưa rõ nơi lưu, quyền và thời hạn của tài xế, lưu dữ liệu thô 90 ngày); cập nhật mục Ngày 6 của Charter. Có trợ lý AI hỗ trợ; mình kiểm lại từng phần trước khi đóng #4.
+- Điều học được: k-ẩn danh chỉ bảo đảm mỗi người lẫn trong ít nhất k người, nhưng chưa đủ an toàn: nhóm 30–39 · Quận 3 · Nữ đạt k = 3 mà cả ba cùng đến Bệnh viện Ung bướu (l = 1), nên phải kiểm thêm l-đa dạng và không công bố điểm đến nhạy cảm. Mình cũng học được rằng tài xế không quét mặt thì không nhận được chuyến nên đồng ý không tự nguyện; mỗi mục đích phải có cơ sở riêng, và mục đích chỉ nhắc qua một câu như việc FaceCheck dùng ảnh huấn luyện mô hình vẫn phải tách ra và có thể không có cơ sở nào.
 ### @aialphaproduct
 
 - Việc đã làm: Điền đầy đủ 8 hoạt động cơ sở pháp lý, 4 màn hình đồng ý, bản đồ 9 hệ thống, luồng dữ liệu 9 bước, 5 mục đích DPIA, 6 rủi ro, dpia.md đầy đủ, lab-6.md, capstone DPIA và mục Ngày 6 của Charter.
