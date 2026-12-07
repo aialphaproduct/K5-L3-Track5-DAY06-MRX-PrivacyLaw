@@ -20,7 +20,7 @@
 | Y08 (xóa) | 30/12 (30 ngày) | CHƯA XONG còn 22 ngày | Đồng ý — còn trong hạn |
 
 - Bản sao mà lineage cho thấy nhưng bản đồ ban đầu không có: file_excel_doi_tac (nhân viên xuất Excel gửi đối tác bảo hiểm tháng 9/2026).
-- Khách Y02 đòi xóa, hệ thống phải giữ lại: `app_dat_xe` (hóa đơn — Luật Kế toán 10 năm), `he_thong_ke_toan` (chứng từ — Luật Kế toán 10 năm), `ghi_am_tong_dai` (ghi âm — Nghị định 117/2020 tối thiểu 2 năm), `sao_luu` (bản sao lưu — yêu cầu phục hồi hệ thống). Các hệ thống này giữ vì nghĩa vụ pháp lý, không dùng cho mục đích khác.
+- Khách Y02 đòi xóa, hệ thống phải giữ lại: `app_dat_xe` (hóa đơn — Luật Kế toán 10 năm), `he_thong_ke_toan` (chứng từ — Luật Kế toán 10 năm), `ghi_am_tong_dai` (ghi âm) và `sao_luu` (bản sao lưu): nhóm chưa xác nhận được căn cứ luật, nên ghi thành câu hỏi cho Pháp chế trong `ban-do-muc-dich.csv` thay vì trích dẫn chưa kiểm được; chỉ phần do luật buộc mới được giữ, phần còn lại phải xóa. Các hệ thống được giữ chỉ dùng cho nghĩa vụ pháp lý, không dùng cho mục đích khác.
 
 ## Chu trình 3 · k-ẩn danh
 
@@ -33,7 +33,7 @@
 
 ## Lab 6 · DPIA
 
-- Số chặng ra nước ngoài máy tìm được: 2 · số trường thu thừa: 2 (danh_ba_dien_thoai, danh_sach_ung_dung từ SDK)
+- Số chặng ra nước ngoài máy tìm được: 3 (FaceCheck, sao lưu Singapore, và SDK phân tích vì chưa rõ nơi lưu nên coi là ra nước ngoài) · số trường thu thừa: 2 (danh_ba_dien_thoai, danh_sach_ung_dung từ SDK)
 - Rủi ro còn lại cao nhất sau biện pháp: 4 (R3 SafeScore hạ ưu tiên xếp chuyến sai) · kết luận trong `dpia.md`: CHAP_NHAN_CO_DIEU_KIEN (P7 dừng; SafeScore → xếp chuyến và kỷ luật chưa bật tới khi chạy thử xong)
 - Câu hỏi nhóm muốn gửi Pháp chế: Nếu FaceCheck từ chối bỏ điều khoản dùng ảnh để huấn luyện mô hình, CaseCo có phải ngừng sử dụng dịch vụ này không, hay có thể dùng điều khoản nào khác để hạn chế mục đích xử lý?
 - **Rà soát bước 2–3 (#4).** Tách 7 mục đích: thêm P6 kỷ luật (tách khỏi P5 thưởng) và P7 FaceCheck dùng ảnh cải thiện mô hình (`KHONG_CO`, từ chối). Hai mục đích không nằm trong lý do làm tính năng: P4 hạ ưu tiên xếp chuyến và P6 kỷ luật; P7 chỉ nhắc qua một câu trong điều khoản nhà cung cấp. Không mục đích nào dựa vào đồng ý của tài xế. Mục 3 thêm cách ít xâm phạm hơn: so khớp tại Việt Nam, quét theo dấu hiệu bất thường, xóa ảnh ngay; GPS chỉ khi đang làm việc và tính sự kiện trên điện thoại. Mục 4 thêm SDK chưa rõ nơi lưu, coi là ra nước ngoài.

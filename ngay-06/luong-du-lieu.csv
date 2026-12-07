@@ -6,5 +6,5 @@ A4,app_tai_xe,kho_tai_xe,toa_do_gps;toc_do;gia_toc,VN,CASECO,SafeScore ghi GPS v
 A5,kho_tai_xe,mo_hinh_safescore,toa_do_gps;toc_do;gia_toc,VN,CASECO,Mô hình tính điểm an toàn hằng tuần từ dữ liệu chuyển động
 A6,mo_hinh_safescore,kho_tai_xe,diem_an_toan;muc_uu_tien,VN,CASECO,Điểm an toàn và mức ưu tiên xếp chuyến được lưu lại
 A7,kho_tai_xe,sao_luu_dam_may,anh_khuon_mat;vector_khuon_mat;toa_do_gps;toc_do;gia_toc;diem_an_toan,NUOC_NGOAI,BEN_XU_LY,Sao lưu hằng đêm toàn bộ kho tài xế sang dịch vụ đám mây vùng Singapore
-A8,app_tai_xe,sdk_phan_tich,danh_ba_dien_thoai;danh_sach_ung_dung,VN,BEN_THU_BA,SDK phân tích bên thứ ba thu thập danh bạ và danh sách ứng dụng mỗi khi app mở
+A8,app_tai_xe,sdk_phan_tich,danh_ba_dien_thoai;danh_sach_ung_dung,NUOC_NGOAI,BEN_THU_BA,"SDK phân tích bên thứ ba thu thập danh bạ và danh sách ứng dụng mỗi khi app mở; chưa rõ nơi lưu, coi là ra nước ngoài cho tới khi nhà cung cấp SDK xác nhận (Handout 16)"
 A9,kho_tai_xe,bo_phan_thuong,diem_an_toan;thu_nhap_tuan,VN,CASECO,Bộ phận Thưởng và kỷ luật truy cập điểm an toàn và thu nhập tuần để xét thưởng hàng tháng
