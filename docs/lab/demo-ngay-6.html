@@ -127,9 +127,13 @@
     .overview-time { font-family: var(--font-mono); font-size: 10px; color: #94a3b8; }
     .overview-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; }
     .overview-title { font-size: 12.5px; font-weight: 600; color: #f1f5f9; line-height: 1.3; }
-    :focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } #bg-webgl-canvas { display: none; } }
     @media (max-width: 1100px) { .split-60-40, .split-55-45, .split-50-50, .grid-4 { grid-template-columns: 1fr; } .slide { padding: 14px 18px 10px; } }
+    /* dark panel: override global table styles */
+    #s6-ruiro table { background: transparent !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; }
+    #s6-ruiro th { background: #071120 !important; color: #7dd3fc !important; }
+    #s6-ruiro td { background: transparent !important; }
+    #s6-ruiro tbody tr:nth-child(even) td { background: transparent !important; }
   </style>
 </head>
 <body>
@@ -575,58 +579,58 @@
           </svg>
         </div>
         <!-- Panel Rủi ro -->
-        <div id="s6-ruiro" style="flex:1;overflow:auto;padding:10px 8px 8px;display:none;">
+        <div id="s6-ruiro" style="flex:1;overflow:auto;padding:10px 8px 8px;display:none;background:transparent;">
           <div style="font-family:var(--font-mono);font-size:9px;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;padding:0 2px;">Ma trận rủi ro · Khả năng × Mức hại</div>
-          <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+          <table style="width:100%;border-collapse:collapse;font-size:10.5px;border:none;background:transparent;border-radius:0;box-shadow:none;">
             <thead>
               <tr>
-                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;width:30px;">Mã</th>
-                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;">Rủi ro</th>
-                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:36px;">Trước</th>
-                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:36px;">Sau</th>
+                <th style="background:#071120;color:#7dd3fc;padding:5px 7px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;width:30px;font-family:var(--font-mono);">Mã</th>
+                <th style="background:#071120;color:#7dd3fc;padding:5px 7px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;font-family:var(--font-mono);">Rủi ro</th>
+                <th style="background:#071120;color:#7dd3fc;padding:5px 7px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:40px;font-family:var(--font-mono);">Trước</th>
+                <th style="background:#071120;color:#7dd3fc;padding:5px 7px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:40px;font-family:var(--font-mono);">Sau</th>
               </tr>
             </thead>
             <tbody>
               <tr style="border-bottom:1px solid #0f2744;">
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R1</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Ảnh mặt bị lộ từ FaceCheck</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">3</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#071a30;">R1</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#071a30;">Ảnh mặt bị lộ từ FaceCheck</td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#be123c;color:#fff;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">6</span></td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#78350f;color:#fde68a;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">3</span></td>
               </tr>
               <tr style="border-bottom:1px solid #0f2744;">
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R2</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Sao lưu Singapore bị xâm phạm</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#0a1e38;">R2</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#0a1e38;">Sao lưu Singapore bị xâm phạm</td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#be123c;color:#fff;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">6</span></td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">2</span></td>
               </tr>
               <tr style="border-bottom:1px solid #0f2744;">
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R3</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Điểm sai → khóa tài khoản nhầm</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">3</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#071a30;">R3</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#071a30;">Điểm sai → khóa tài khoản nhầm</td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#be123c;color:#fff;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">6</span></td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#78350f;color:#fde68a;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">3</span></td>
               </tr>
               <tr style="border-bottom:1px solid #0f2744;">
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R4</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">SDK thu danh bạ + app không cần</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#0a1e38;">R4</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#0a1e38;">SDK thu danh bạ + app không cần</td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#be123c;color:#fff;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">6</span></td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">2</span></td>
               </tr>
               <tr style="border-bottom:1px solid #0f2744;">
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R5</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Tài xế không biết bị quét mặt</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">4</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#071a30;">R5</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#071a30;">Tài xế không biết bị quét mặt</td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#78350f;color:#fde68a;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">4</span></td>
+                <td style="padding:4px;text-align:center;background:#071a30;"><span style="display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">2</span></td>
               </tr>
               <tr>
-                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R6</td>
-                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Ảnh & GPS lưu vô thời hạn sau nghỉ</td>
-                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
-                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+                <td style="padding:5px 7px;color:#38bdf8;font-weight:700;background:#0a1e38;">R6</td>
+                <td style="padding:5px 7px;color:#e2e8f0;font-size:9.5px;background:#0a1e38;">Ảnh &amp; GPS lưu vô thời hạn sau nghỉ</td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#be123c;color:#fff;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">6</span></td>
+                <td style="padding:4px;text-align:center;background:#0a1e38;"><span style="display:inline-block;background:#064e3b;color:#6ee7b7;border-radius:5px;padding:2px 8px;font-weight:800;font-size:11px;font-family:var(--font-mono);">2</span></td>
               </tr>
             </tbody>
           </table>
-          <div style="margin-top:8px;padding:6px 8px;background:rgba(136,19,55,0.25);border-left:3px solid #e11d48;border-radius:5px;font-size:9px;color:#fda4af;line-height:1.5;">
-            <strong style="color:#fecdd3;">Rủi ro còn lại cao nhất: 3</strong> · Chấp nhận có điều kiện<br>5 điều kiện bắt buộc trước khi ra mắt
+          <div style="margin-top:8px;padding:6px 8px;background:rgba(136,19,55,0.3);border-left:3px solid #e11d48;border-radius:5px;font-size:9px;color:#fda4af;line-height:1.6;">
+            <strong style="color:#fecdd3;">Rủi ro còn lại cao nhất: 3</strong> · Kết luận: CHẤP NHẬN CÓ ĐIỀU KIỆN<br>5 điều kiện bắt buộc trước khi ra mắt
           </div>
         </div>
       </div>
