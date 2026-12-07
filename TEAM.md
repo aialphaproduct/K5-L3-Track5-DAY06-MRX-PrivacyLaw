@@ -33,8 +33,9 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @hann1holic
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Rà soát cơ sở pháp lý của H1–H8 và bốn màn hình đồng ý A–D, chạy lại hai script Chu trình 1, rồi kiểm tra bên nhận và các thông tin còn thiếu trong luồng Excel gửi đối tác bảo hiểm ở mục 1–2 của Capstone DPIA.
+- Điều học được: Mình hiểu thêm về bảo vệ dữ liệu cá nhân ở Việt Nam, đặc biệt là cơ sở pháp lý khi xử lý dữ liệu và điều kiện để sự đồng ý có hiệu lực. Mình cũng học được rằng gộp số chuyến theo quận chưa đủ để xác nhận dữ liệu đã được khử nhận dạng. Cần kiểm tra các ô có ít chuyến và khả năng liên kết với nguồn khác để biết số liệu còn giúp xác định cá nhân hay không.
+
 ### @thanhnt-da
 
 - Việc đã làm:
