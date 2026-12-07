@@ -26,6 +26,9 @@
 
 - Quy tắc khái quát cho bảng 12 dòng: tuổi theo khoảng 10 năm, quận giữ nguyên, giới tính giữ nguyên; k = 3, l = 1, bỏ 0 dòng (0%) — ĐẠT.
 - Nhóm vẫn lộ dù đã 3-ẩn danh: nhóm (Quận 3, Nữ, 30–39) gồm 3 người cùng đến Bệnh viện Ung bướu — dù k = 3, một người quan sát ngoài biết giới tính, quận và nhóm tuổi có thể suy ra cả ba người đều đến cùng địa điểm y tế nhạy cảm (l = 1, thiếu l-đa dạng).
+- **Vì sao giữ quy tắc này (rà soát #4).** Nhóm thử thêm bốn quy tắc trên bảng 12 dòng: (B) quận thành vùng, (C) bỏ giới tính, (D) bỏ tuổi — cả ba vẫn ra đúng 4 nhóm gồm cùng những người như cũ, k = 3, l = 1, vì trong bảng này nhóm tuổi, quận và giới tính đi cùng nhau, khái quát một cột không gộp được nhóm nào. (E) vùng + bỏ giới tính đạt k = 6, l = 3, nhưng nhóm 30–39 · Trung tâm vẫn có 3/6 người đến Bệnh viện Ung bướu (biết người đó thuộc nhóm là biết 50% khả năng đến bệnh viện này), và bảng mất hết thông tin quận, giới tính. l-đa dạng chỉ đếm số giá trị khác nhau, không đếm tỷ lệ. Vì vậy nhóm giữ quy tắc hiện tại (đạt mục tiêu k ≥ 3, giữ nhiều thông tin nhất) và ghi rõ rủi ro còn lại.
+- **Trước khi công bố bảng này:** không công bố điểm đến y tế ở dạng chi tiết (gộp thành loại điểm đến hoặc ẩn ô của nhóm 30–39 · Quận 3 · Nữ). k-ẩn danh không chống được nhóm đồng nhất giá trị nhạy cảm, phân bố lệch, kiến thức nền của người tấn công và việc ghép với các lần công bố khác.
+- **Nguồn và phần AI hỗ trợ (chu trình 3).** Trợ lý AI chạy so sánh năm quy tắc trên bản sao tạm và viết đoạn giải thích trên; @thanhnt-da kiểm lại trước khi đóng #4, đối chiếu với `ket-qua/cong-bo-12.csv` và `scripts/kiem_an_danh.py` (dòng 77–78: cách tính k và l).
 - (Mở rộng không làm trong lab)
 
 ## Lab 6 · DPIA
