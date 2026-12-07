@@ -5,15 +5,17 @@
 
 ## 1 · Mô tả
 
-- Tính năng: Nhân viên CaseCo xuất Excel chứa lịch sử chuyến (khach_id, lịch trình, địa điểm) gửi cho công ty bảo hiểm để định giá phí bảo hiểm xe. Phát hiện qua lineage tháng 9/2026.
-- Bên kiểm soát: CaseCo · Bên xử lý, bên thứ ba: công ty bảo hiểm (đối tác, chưa ký hợp đồng xử lý dữ liệu)
+- **Hoạt động được đánh giá.** CaseCo chia sẻ lịch sử chuyến của khách đặt xe với công ty bảo hiểm để định giá phí xe (H5). Lineage ghi nhận nhân viên CaseCo xuất Excel từ kho phân tích và gửi đối tác vào tháng 9/2026. Hoạt động có trong dữ liệu tình huống CaseCo và chưa có mục catalog được xác nhận trong hồ sơ nhóm. [Tình huống H5](../du-lieu/hoat-dong-xu-ly.csv) · [Lineage](../du-lieu/lineage.csv)
+- **Các bên.** CaseCo kiểm soát việc xuất và gửi dữ liệu. Công ty bảo hiểm là bên thứ ba nhận dữ liệu từ CaseCo và quyết định việc định giá cho mục đích của mình. Hồ sơ tình huống chưa xác nhận bên xử lý theo hợp đồng cho luồng này.
 
 ## 2 · Luồng dữ liệu
 
 | Từ | Tới | Trường | Việt Nam hay nước ngoài | Bên nhận |
 |---|---|---|---|---|
-| kho_phan_tich | file_excel_doi_tac | khach_id;lich_su_chuyen;vi_tri;phan_khuc | VN | BEN_THU_BA |
-| file_excel_doi_tac | cong_ty_bao_hiem | khach_id;lich_su_chuyen;vi_tri | VN | BEN_THU_BA |
+| `kho_phan_tich` | `file_excel_doi_tac` | Trường nguồn: `khach_id`, `lich_su_chuyen`, `vi_tri`, `phan_khuc`. Cần kiểm tra cột nào đã xuất. | Kho nguồn ở VN. Chưa rõ vị trí lưu file sau khi xuất. | Nhân viên CaseCo (`CASECO`) |
+| `file_excel_doi_tac` | `cong_ty_bao_hiem` | H5 nêu lịch sử chuyến. Bản nháp ghi `khach_id`, `lich_su_chuyen`, `vi_tri`. Cần xác minh các cột thực tế đã gửi, kể cả `phan_khuc`. | Chưa rõ nơi bên nhận lưu hoặc xử lý. | Công ty bảo hiểm (`BEN_THU_BA`) |
+
+Danh mục hệ thống xác nhận vị trí và các trường của kho nguồn. Lineage xác nhận việc xuất và gửi file. Nhóm cần đối chiếu cấu hình xuất hoặc biên bản chuyển giao để xác nhận cột đã gửi và nơi lưu, xử lý của từng bản sao. [Danh mục hệ thống](../du-lieu/he-thong.csv) · [Lineage](../du-lieu/lineage.csv)
 
 ## 3 · Mục đích và cơ sở pháp lý
 

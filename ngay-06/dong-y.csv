@@ -1,5 +1,5 @@
 man_hinh,tu_nguyen,tung_muc_dich,biet_ro,khang_dinh,rut_duoc,hop_le,ly_do
-A,khong,khong,khong,khong,khong,khong,Không tự nguyện vì không có cơ chế từ chối rõ; gộp nhiều mục đích vào một lần; không có hành động khẳng định (không ô tick); không nêu cách rút; chỉ có nút Bắt đầu không phải đồng ý rõ ràng.
-B,co,co,co,co,co,co,Ô chưa tick sẵn nên là hành động khẳng định; giải thích rõ mục đích và phạm vi dữ liệu; tắt ô bất cứ lúc nào là rút được; từ chối không ảnh hưởng dịch vụ đặt xe; chỉ một mục đích SMS khuyến mãi.
-C,khong,co,co,co,co,khong,Điều kiện hỏng là tự nguyện: bấm Để sau thì không nhận được chuyến nào; tài xế phụ thuộc kinh tế vào chuyến đi nên sự đồng ý không tự nguyện theo nghĩa Luật 91 Điều 9; bốn điều kiện còn lại đáp ứng.
-D,co,co,co,khong,khong,khong,Ô bật sẵn không phải hành động khẳng định rõ ràng (Luật 91 Điều 9 khoản 2); rút lại chỉ qua email xử lý 30 ngày làm việc là quá lâu và không dễ bằng lúc cho; hai điều kiện khang_dinh và rut_duoc đều hỏng.
+A,khong,khong,khong,khong,khong,khong,"Màn hình không cho từ chối từng mục đích, gộp đặt xe với tiếp thị và chia sẻ, không nêu rõ loại dữ liệu hay bên nhận, coi nút Bắt đầu là đồng ý và không chỉ cách rút."
+B,co,co,co,co,co,co,"Khách vẫn đặt được xe khi từ chối, chỉ đồng ý nhận SMS ưu đãi, biết dữ liệu dùng trong 90 ngày gần nhất và việc không chia sẻ ra ngoài, tự tick ô trống có ghi thời điểm và phiên bản nội dung, rồi có thể tắt trong Cài đặt."
+C,khong,co,co,co,co,khong,Bấm Để sau làm tài xế mất mọi chuyến cho đến khi đồng ý nên điều kiện tự nguyện không đạt theo khoản 2 Điều 9 Luật 91/2025/QH15 dù có nút đồng ý riêng và trang chi tiết.
+D,co,co,khong,khong,khong,khong,"Màn hình nêu việc đọc danh bạ để gợi ý bạn nhưng không cho biết ai nhận dữ liệu, ô bật sẵn không tạo hành động đồng ý theo khoản 2 Điều 6 Nghị định 356/2025/NĐ-CP, và rút qua email với thời gian xử lý 30 ngày làm việc không dễ như lúc cho."

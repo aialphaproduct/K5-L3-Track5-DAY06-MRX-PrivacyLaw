@@ -4,9 +4,11 @@
 
 ## Chu trình 1 · Cơ sở pháp lý
 
-- Việc nhóm cãi nhau lâu nhất (mã H7), và kết luận sau khi chữa: Dữ liệu đã được ẩn danh hóa (gộp theo quận, không còn định danh cá nhân) nên không còn là dữ liệu cá nhân theo Luật 91 — kết luận DUOC.
-- Một việc cùng dữ liệu nhưng khác mục đích thì khác kết luận (nêu cặp mã): H1 (DUOC — dùng vị trí để ghép tài xế, trong thỏa thuận dịch vụ) và H5 (KHONG — bán vị trí/lịch sử cho bảo hiểm, không có cơ sở pháp lý).
-- Màn hình đồng ý duy nhất hợp lệ là B; điều kiện hỏng của màn hình C là tự nguyện: bấm Để sau thì không nhận được chuyến nào, tài xế phụ thuộc kinh tế nên sự đồng ý không thực sự tự nguyện.
+- **H7 (`DUOC` có điều kiện).** Số đếm theo quận nằm ngoài phạm vi dữ liệu cá nhân nếu đầu ra không còn giúp xác định một người. Cần kiểm tra ô có ít chuyến, khả năng liên kết với nguồn khác và suy ngược bằng cách so các lần công bố. Chu trình 3 cho thấy `k = 3` vẫn có thể lộ thuộc tính nhạy cảm khi `l = 1`. Nếu vẫn liên kết được với một cá nhân, dữ liệu vẫn là dữ liệu cá nhân. Script yêu cầu mã cho dòng `DUOC`, nên `THOA_THUAN` chỉ ghi căn cứ có điều kiện cho khâu xử lý dữ liệu nguồn, nếu khâu đó cần thiết để thực hiện thỏa thuận đặt chuyến.
+- **H1 và H2.** Điểm đón và điểm trả được dùng để thực hiện chuyến đã đặt ở H1 (`DUOC`). Dùng các điểm đó từ lịch sử chuyến để chọn ưu đãi SMS ở H2 (`KHONG`) cần đồng ý riêng. Màn hình A có nhắc chung đến tiếp thị nhưng gộp nhiều mục đích. Màn hình B nêu rõ mục đích SMS dựa trên lịch sử chuyến và khách trong H2 chưa bật ô đó.
+- **Màn hình B là màn hình duy nhất đạt cả năm điều kiện.** A gộp mục đích và thiếu lựa chọn tự nguyện, thông tin cụ thể, hành động đồng ý rõ và cách rút. C không tự nguyện vì tài xế mất toàn bộ chuyến nếu chọn “Để sau”. D thiếu thông tin về bên nhận, dùng ô bật sẵn và yêu cầu gửi email để rút.
+- **Câu hỏi cho Pháp chế.** Với H7, cần bằng chứng kiểm thử nào về ô ít chuyến, liên kết với nguồn khác và sai phân giữa các lần công bố để xác nhận bảng đếm theo quận đã được khử nhận dạng theo Điều 2?
+- **Nguồn và phần AI hỗ trợ.** Trợ lý AI hỗ trợ rà soát và diễn đạt các kết luận H1–H8, A–D và vai trò bên nhận ở mục 1–2 của Capstone DPIA. Nhóm cần đối chiếu các kết luận với slide và văn bản gốc trước khi nộp. [Luật 91/2025/QH15, Điều 2, 3, 7, 9, 10, 17 và 19](https://congbao.chinhphu.vn/van-ban/luat-so-91-2025-qh15-45578/57730.htm) · [Nghị định 356/2025/NĐ-CP, Điều 5 và 6](https://vanban.chinhphu.vn/?docid=216387&pageid=27160) · [Handout 16](../docs/handouts/16-huong-dan-lab-6.md) · [Màn hình A–D](../du-lieu/man-hinh-dong-y.md)
 
 ## Chu trình 2 · Yêu cầu của chủ thể
 
