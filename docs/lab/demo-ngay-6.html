@@ -489,11 +489,146 @@
             <span>Luồng · Nhạy cảm</span>
           </div>
           <div class="three-stage-actions">
-            <button type="button" class="stage-btn is-active" data-action="stage-mode" data-mode="A">Luồng</button>
-            <button type="button" class="stage-btn" data-action="stage-mode" data-mode="B">Rủi ro</button>
+            <button type="button" class="stage-btn is-active" id="s6-btn-luong" onclick="s6Show('luong')">Luồng</button>
+            <button type="button" class="stage-btn"           id="s6-btn-ruiro" onclick="s6Show('ruiro')">Rủi ro</button>
           </div>
         </div>
-        <div class="three-stage-host" data-three-scene="slide6" id="stage-slide6"></div>
+        <!-- Panel Luồng dữ liệu -->
+        <div id="s6-luong" style="flex:1;overflow:auto;padding:10px 8px 8px;display:flex;flex-direction:column;">
+          <svg viewBox="0 0 420 310" width="100%" style="display:block;">
+            <defs>
+              <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                <polygon points="0 0,8 3,0 6" fill="#38bdf8"/>
+              </marker>
+              <marker id="ah-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                <polygon points="0 0,8 3,0 6" fill="#e11d48"/>
+              </marker>
+              <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Nodes -->
+            <!-- App tài xế -->
+            <rect x="8" y="125" width="78" height="36" rx="7" fill="#0f2744" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="47" y="138" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">APP</text>
+            <text x="47" y="150" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-family="Be Vietnam Pro,sans-serif">tài xế</text>
+            <!-- Kho tài xế VN -->
+            <rect x="160" y="100" width="90" height="36" rx="7" fill="#0f2744" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="205" y="113" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">KHO TÀI XẾ</text>
+            <text x="205" y="125" text-anchor="middle" fill="#94a3b8" font-size="7.5">VN · TP.HCM</text>
+            <!-- FaceCheck SG -->
+            <rect x="318" y="40" width="90" height="36" rx="7" fill="#881337" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="363" y="53" text-anchor="middle" fill="#fda4af" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">FACECHECK</text>
+            <text x="363" y="65" text-anchor="middle" fill="#fda4af" font-size="7.5">Singapore ⚠</text>
+            <!-- Sao lưu SG -->
+            <rect x="318" y="155" width="90" height="36" rx="7" fill="#881337" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="363" y="168" text-anchor="middle" fill="#fda4af" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">SAO LƯU</text>
+            <text x="363" y="180" text-anchor="middle" fill="#fda4af" font-size="7.5">Singapore ⚠</text>
+            <!-- SafeScore model -->
+            <rect x="160" y="200" width="90" height="36" rx="7" fill="#163760" stroke="#06b6d4" stroke-width="1.2"/>
+            <text x="205" y="213" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="JetBrains Mono,monospace" font-weight="700">SAFESCORE</text>
+            <text x="205" y="225" text-anchor="middle" fill="#94a3b8" font-size="7.5">model · VN</text>
+            <!-- SDK bên thứ 3 -->
+            <rect x="8" y="225" width="78" height="36" rx="7" fill="#451a03" stroke="#d97706" stroke-width="1.5"/>
+            <text x="47" y="238" text-anchor="middle" fill="#fde68a" font-size="7.5" font-family="JetBrains Mono,monospace" font-weight="700">SDK</text>
+            <text x="47" y="250" text-anchor="middle" fill="#fbbf24" font-size="7">bên thứ ba ⚠</text>
+            <!-- Arrows -->
+            <!-- App → Kho (ảnh+CCCD) -->
+            <line x1="86" y1="130" x2="158" y2="118" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="4 2">
+              <animate attributeName="stroke-dashoffset" from="0" to="-12" dur="1s" repeatCount="indefinite"/>
+            </line>
+            <text x="118" y="121" text-anchor="middle" fill="#94a3b8" font-size="6.5">ảnh ⚠ · GPS</text>
+            <!-- Kho → FaceCheck (ra nước ngoài!) -->
+            <line x1="250" y1="110" x2="316" y2="72" stroke="#e11d48" stroke-width="2" marker-end="url(#ah-red)" stroke-dasharray="5 2">
+              <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.8s" repeatCount="indefinite"/>
+            </line>
+            <text x="287" y="85" text-anchor="middle" fill="#fda4af" font-size="6.5" font-weight="700">🌏 SG</text>
+            <text x="287" y="93" text-anchor="middle" fill="#fda4af" font-size="6">ảnh+CCCD ⚠</text>
+            <!-- FaceCheck → Kho (vector) -->
+            <line x1="318" y1="76" x2="252" y2="108" stroke="#38bdf8" stroke-width="1.2" marker-end="url(#ah)" stroke-dasharray="3 2">
+              <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.2s" repeatCount="indefinite"/>
+            </line>
+            <text x="291" y="102" text-anchor="middle" fill="#7dd3fc" font-size="6">vector ⚠</text>
+            <!-- Kho → Sao lưu SG (ra nước ngoài!) -->
+            <line x1="250" y1="136" x2="316" y2="162" stroke="#e11d48" stroke-width="2" marker-end="url(#ah-red)" stroke-dasharray="5 2">
+              <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="0.9s" repeatCount="indefinite"/>
+            </line>
+            <text x="285" y="155" text-anchor="middle" fill="#fda4af" font-size="6.5" font-weight="700">🌏 SG</text>
+            <text x="285" y="163" text-anchor="middle" fill="#fda4af" font-size="6">ảnh+GPS ⚠</text>
+            <!-- App → SafeScore -->
+            <line x1="86" y1="150" x2="158" y2="210" stroke="#06b6d4" stroke-width="1.2" marker-end="url(#ah)" stroke-dasharray="3 2">
+              <animate attributeName="stroke-dashoffset" from="0" to="-10" dur="1.1s" repeatCount="indefinite"/>
+            </line>
+            <text x="112" y="192" text-anchor="middle" fill="#94a3b8" font-size="6.5">GPS ⚠</text>
+            <!-- SDK → Kho (thu thừa!) -->
+            <line x1="86" y1="237" x2="158" y2="225" stroke="#d97706" stroke-width="1.5" marker-end="url(#ah)" stroke-dasharray="4 3">
+              <animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.3s" repeatCount="indefinite"/>
+            </line>
+            <text x="118" y="234" text-anchor="middle" fill="#fbbf24" font-size="6">danh bạ ⚠ THU THỪA</text>
+            <!-- Legend -->
+            <rect x="8" y="275" width="400" height="28" rx="5" fill="rgba(15,39,68,0.7)"/>
+            <line x1="16" y1="289" x2="36" y2="289" stroke="#e11d48" stroke-width="2"/>
+            <text x="40" y="292" fill="#fda4af" font-size="7.5">Ra nước ngoài · cần Mẫu 09</text>
+            <line x1="140" y1="289" x2="160" y2="289" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="164" y="292" fill="#7dd3fc" font-size="7.5">Nội địa VN</text>
+            <line x1="224" y1="289" x2="244" y2="289" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="248" y="292" fill="#fbbf24" font-size="7.5">Thu thừa · cần tắt</text>
+            <text x="336" y="292" fill="#94a3b8" font-size="7.5">⚠ Nhạy cảm</text>
+          </svg>
+        </div>
+        <!-- Panel Rủi ro -->
+        <div id="s6-ruiro" style="flex:1;overflow:auto;padding:10px 8px 8px;display:none;">
+          <div style="font-family:var(--font-mono);font-size:9px;color:#7dd3fc;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;padding:0 2px;">Ma trận rủi ro · Khả năng × Mức hại</div>
+          <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+            <thead>
+              <tr>
+                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;width:30px;">Mã</th>
+                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:left;font-size:9px;border-bottom:1px solid #1e3a5f;">Rủi ro</th>
+                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:36px;">Trước</th>
+                <th style="background:#071120;color:#94a3b8;padding:4px 6px;text-align:center;font-size:9px;border-bottom:1px solid #1e3a5f;width:36px;">Sau</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #0f2744;">
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R1</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Ảnh mặt bị lộ từ FaceCheck</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">3</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #0f2744;">
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R2</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Sao lưu Singapore bị xâm phạm</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #0f2744;">
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R3</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Điểm sai → khóa tài khoản nhầm</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">3</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #0f2744;">
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R4</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">SDK thu danh bạ + app không cần</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+              </tr>
+              <tr style="border-bottom:1px solid #0f2744;">
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R5</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Tài xế không biết bị quét mặt</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#fef3c7;color:#92400e;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">4</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+              </tr>
+              <tr>
+                <td style="padding:4px 6px;color:#7dd3fc;font-weight:700;">R6</td>
+                <td style="padding:4px 6px;color:#e2e8f0;font-size:9.5px;">Ảnh & GPS lưu vô thời hạn sau nghỉ</td>
+                <td style="padding:4px;text-align:center;"><span style="background:#be123c;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">6</span></td>
+                <td style="padding:4px;text-align:center;"><span style="background:#d1fae5;color:#065f46;border-radius:4px;padding:2px 7px;font-weight:700;font-size:10px;">2</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px;padding:6px 8px;background:rgba(136,19,55,0.25);border-left:3px solid #e11d48;border-radius:5px;font-size:9px;color:#fda4af;line-height:1.5;">
+            <strong style="color:#fecdd3;">Rủi ro còn lại cao nhất: 3</strong> · Chấp nhận có điều kiện<br>5 điều kiện bắt buộc trước khi ra mắt
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -851,6 +986,22 @@
     var t=0;
     (function loop(){requestAnimationFrame(loop);t+=0.016;spheres.forEach(function(m){m.position.x=m.userData.ox+Math.sin(t*m.userData.sp+m.userData.ph)*0.6;m.position.y=m.userData.oy+Math.cos(t*m.userData.sp*0.7+m.userData.ph)*0.4;m.rotation.y+=0.008;m.rotation.x+=0.004;});var cw=host.clientWidth||400,ch=host.clientHeight||300;if(r.domElement.width!==cw||r.domElement.height!==ch){r.setSize(cw,ch);cam.aspect=cw/ch;cam.updateProjectionMatrix();}r.render(sc,cam);})();
   }
+
+  /* ── Slide 6 panel toggle ── */
+  window.s6Show = function(mode) {
+    var pL = document.getElementById('s6-luong');
+    var pR = document.getElementById('s6-ruiro');
+    var bL = document.getElementById('s6-btn-luong');
+    var bR = document.getElementById('s6-btn-ruiro');
+    if (!pL || !pR) return;
+    if (mode === 'luong') {
+      pL.style.display = ''; pR.style.display = 'none';
+      if(bL){bL.classList.add('is-active');} if(bR){bR.classList.remove('is-active');}
+    } else {
+      pL.style.display = 'none'; pR.style.display = '';
+      if(bR){bR.classList.add('is-active');} if(bL){bL.classList.remove('is-active');}
+    }
+  };
 
   /* Init */
   var waitThree=setInterval(function(){
