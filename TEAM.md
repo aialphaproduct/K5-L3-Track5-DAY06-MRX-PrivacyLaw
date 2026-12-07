@@ -23,5 +23,5 @@
 
 ### @aialphaproduct
 
-- Việc đã làm: Điền đầy đủ 8 hoạt động cơ sở pháp lý, 4 màn hình đồng ý, bản đồ 9 hệ thống, luồng dữ liệu 9 bước, 5 mục đích DPIA, 6 rủi ro, dpia.md đầy đủ, lab-6.md, capstone DPIA và mục Ngày 6 của Charter.
-- Điều học được: Cùng một loại dữ liệu (vị trí) nhưng mục đích khác nhau (vận hành chuyến vs. bán cho bảo hiểm) dẫn đến cơ sở pháp lý hoàn toàn khác nhau; không có "một đồng ý bao phủ tất cả" trong Luật 91/2025.
+- Việc đã làm: Điền đầy đủ 8 hoạt động cơ sở pháp lý, 4 màn hình đồng ý, bản đồ 10 hệ thống (kể cả file_excel_doi_tac từ lineage), luồng dữ liệu 9 bước, 5 mục đích DPIA, 6 rủi ro, dpia.md đầy đủ 6 mục, lab-6.md, capstone DPIA (chia sẻ lịch sử chuyến → DỪNG), mục Ngày 6 của Charter, và demo slide 8 trang 8 phút với sơ đồ luồng SVG animated và ma trận rủi ro.
+- Điều học được: Cùng một loại dữ liệu (vị trí) nhưng mục đích khác nhau (vận hành chuyến vs. bán cho bảo hiểm) dẫn đến cơ sở pháp lý hoàn toàn khác nhau; không có "một đồng ý bao phủ tất cả" trong Luật 91/2025; và k-ẩn danh đủ k ≥ 3 vẫn có thể lộ nhóm đặc điểm nhạy cảm nếu thiếu l-đa dạng.
