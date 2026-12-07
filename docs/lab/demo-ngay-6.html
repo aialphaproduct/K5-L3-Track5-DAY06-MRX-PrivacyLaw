@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo · Ngày 6 · Quyền riêng tư & Luật Bảo vệ Dữ liệu Cá nhân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --obsidian-950: #040b16; --obsidian-900: #071120; --obsidian-800: #0b1829;
+      --navy: #0f2744; --navy-mid: #163760; --citi-blue: #0057b8;
+      --citi-blue-soft: #eff6ff; --cyan: #06b6d4; --cyan-bright: #38bdf8; --cyan-soft: #ecfeff;
+      --red: #e11d48; --red-deep: #be123c; --red-soft: #fff1f2;
+      --gold: #d97706; --gold-deep: #b45309; --gold-soft: #fffbeb;
+      --green: #059669; --green-deep: #047857; --green-soft: #ecfdf5;
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --text-secondary: #1e293b;
+      --muted: #475569; --border: #cbd5e1; --border-soft: #e2e8f0;
+      --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+      --font-display: "Space Grotesk", "Be Vietnam Pro", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --radius-lg: 14px; --radius-md: 10px; --radius-sm: 6px;
+      --shadow-slide: 0 28px 70px rgba(2,6,23,0.58), 0 0 0 1px rgba(56,189,248,0.14);
+      --shadow-card: 0 2px 8px rgba(15,39,68,0.05), 0 1px 2px rgba(15,39,68,0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; overflow: hidden; background: radial-gradient(circle at 18% 12%, #0d213d 0%, var(--obsidian-900) 45%, var(--obsidian-950) 100%); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { display: flex; flex-direction: column; position: relative; }
+    #bg-webgl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.55; }
+    .presenter-hud { position: relative; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 6px 16px 7px; background: rgba(4,11,22,0.88); border-top: 1px solid rgba(56,189,248,0.18); flex-shrink: 0; }
+    .btn-group { display: flex; align-items: center; gap: 6px; }
+    button, .ctrl-btn { background: #142c4c; color: #f1f5f9; border: 1px solid rgba(148,163,184,0.22); padding: 5px 11px; border-radius: 6px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: background-color 0.15s ease, border-color 0.15s ease; }
+    button:hover { background: var(--citi-blue); border-color: var(--cyan-bright); color: #fff; }
+    .ctrl-btn.is-active { background: var(--citi-blue); border-color: var(--cyan-bright); color: #fff; box-shadow: 0 0 0 1px rgba(56,189,248,0.35); }
+    .progress-wrap { flex: 1; max-width: 360px; height: 6px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--citi-blue) 0%, var(--cyan-bright) 60%, var(--red) 100%); transition: width 0.25s ease; }
+    .deck-viewport { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 20px 6px; overflow: hidden; }
+    .slide { display: none; width: 100%; max-width: 1340px; height: calc(100vh - 68px); max-height: 780px; background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-slide); padding: 18px 30px 14px; position: relative; flex-direction: column; justify-content: space-between; border-top: 5px solid var(--citi-blue); overflow: hidden; }
+    .slide.active { display: flex; animation: slideEnter 0.24s cubic-bezier(0.22,1,0.36,1); }
+    @keyframes slideEnter { from { opacity: 0; transform: translateY(6px) scale(0.996); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .slide.cover { background: #040b16; color: #fff; border-top-color: var(--red); overflow: hidden; }
+    .slide.cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(125deg, rgba(4,11,22,0.86) 0%, rgba(10,25,47,0.68) 55%, rgba(4,11,22,0.88) 100%); }
+    .slide.cover > * { position: relative; z-index: 2; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); flex-shrink: 0; }
+    .slide.cover .top-bar { border-bottom-color: rgba(255,255,255,0.18); color: #cbd5e1; }
+    .footer-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 500; color: var(--muted); flex-shrink: 0; }
+    .slide.cover .footer-bar { border-top-color: rgba(255,255,255,0.18); color: #cbd5e1; }
+    h1 { font-family: var(--font-display); font-size: clamp(28px,3.2vw,42px); line-height: 1.14; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 10px; color: #fff; }
+    h2 { font-family: var(--font-display); font-size: clamp(19px,1.85vw,24px); line-height: 1.22; color: var(--navy); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 8px; flex-shrink: 0; }
+    .slide.cover h2 { color: #fff; }
+    h3 { font-family: var(--font-display); font-size: 14.5px; line-height: 1.28; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+    .slide.cover h3 { color: #f8fafc; }
+    p, li { font-size: 13.4px; line-height: 1.42; color: var(--text-secondary); }
+    .slide.cover p, .slide.cover li { color: #e2e8f0; }
+    strong { color: inherit; font-weight: 700; }
+    .kpi-num { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .body-area { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 9px; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    .body-area::-webkit-scrollbar { width: 5px; }
+    .body-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+    .split-60-40 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; align-items: stretch; min-height: 0; }
+    .split-55-45 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 12px; align-items: stretch; min-height: 0; }
+    .split-50-50 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; min-height: 0; }
+    .col-stack { display: flex; flex-direction: column; gap: 9px; min-height: 0; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; padding: 2.5px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; width: fit-content; }
+    .tag-navy  { background: var(--navy);  color: #fff; }
+    .tag-red   { background: var(--red);   color: #fff; }
+    .tag-gold  { background: var(--gold);  color: #fff; }
+    .tag-green { background: var(--green); color: #fff; }
+    .tag-cyan  { background: #0891b2;      color: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 13px; box-shadow: var(--shadow-card); }
+    .card-accent-red   { border-left: 4px solid var(--red);      background: var(--red-soft); }
+    .card-accent-navy  { border-left: 4px solid var(--citi-blue); background: #fff; }
+    .card-accent-green { border-left: 4px solid var(--green);    background: var(--green-soft); }
+    .card-accent-gold  { border-left: 4px solid var(--gold);     background: var(--gold-soft); }
+    .card-accent-cyan  { border-left: 4px solid var(--cyan);     background: var(--cyan-soft); }
+    .glass-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(148,163,184,0.25); border-radius: var(--radius-md); padding: 13px 16px; backdrop-filter: blur(12px); box-shadow: 0 12px 28px rgba(2,6,23,0.28); }
+    .banner { background: linear-gradient(90deg, var(--navy) 0%, #12335b 100%); color: #f8fafc; padding: 9px 14px; border-radius: var(--radius-md); font-size: 13.2px; font-weight: 500; line-height: 1.4; border-left: 4px solid var(--cyan-bright); }
+    .banner strong { color: #fde68a; }
+    .banner em     { color: #bae6fd; }
+    .banner-emerald { background: linear-gradient(90deg, #064e3b 0%, #047857 100%); border-left: 4px solid #34d399; color: #ecfdf5; }
+    .banner-crimson { background: linear-gradient(90deg, #881337 0%, #be123c 100%); border-left: 4px solid #fda4af; color: #fff1f2; }
+    .banner-crimson strong, .banner-emerald strong { color: #fde68a; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); font-size: 12.6px; box-shadow: var(--shadow-card); }
+    th { background: var(--navy); color: #fff; text-align: left; padding: 7px 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.01em; }
+    td { padding: 6px 10px; border-top: 1px solid var(--border-soft); vertical-align: top; line-height: 1.35; color: var(--text-secondary); }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 4.5px; }
+    ul.clean li { padding-left: 14px; position: relative; }
+    ul.clean li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px; border-radius: 1.5px; background: var(--red); }
+    .flow-row { display: flex; align-items: stretch; gap: 6px; }
+    .flow-step { flex: 1; background: #fff; border: 1.5px solid var(--navy); border-radius: var(--radius-md); padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+    .flow-step.danger { border: 2px solid var(--red); background: var(--red-soft); }
+    .flow-arrow { display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: var(--citi-blue); flex-shrink: 0; }
+    .three-stage-wrap { background: radial-gradient(circle at 50% 25%, #0d213d 0%, var(--obsidian-900) 72%, var(--obsidian-950) 100%); border: 1px solid rgba(56,189,248,0.28); border-radius: var(--radius-md); display: flex; flex-direction: column; min-height: 220px; height: 100%; overflow: hidden; box-shadow: inset 0 1px 0 rgba(56,189,248,0.14), 0 10px 24px rgba(4,11,22,0.2); color: #e2e8f0; }
+    .three-stage-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; background: rgba(4,11,22,0.72); border-bottom: 1px solid rgba(56,189,248,0.18); flex-shrink: 0; }
+    .three-stage-title { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.04em; }
+    .three-stage-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .stage-btn { background: rgba(30,58,95,0.65); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); padding: 4px 9px; border-radius: 5px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+    .stage-btn:hover { background: rgba(0,87,184,0.65); color: #fff; border-color: var(--cyan-bright); }
+    .stage-btn.is-active { background: var(--citi-blue); color: #fff; border-color: var(--cyan-bright); }
+    .three-stage-host { position: relative; flex: 1; min-height: 190px; width: 100%; overflow: hidden; perspective: 1000px; background: #071120; }
+    .three-stage-host canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+    /* Risk heatmap */
+    .risk-cell { display: flex; align-items: center; justify-content: center; border-radius: 6px; font-family: var(--font-mono); font-weight: 700; font-size: 12px; padding: 6px 4px; }
+    .risk-low  { background: #d1fae5; color: #065f46; }
+    .risk-mid  { background: #fef3c7; color: #92400e; }
+    .risk-high { background: #fee2e2; color: #991b1b; }
+    .risk-crit { background: #be123c; color: #fff; }
+    /* k-anon table highlight */
+    .ka-group-a td { background: #eff6ff !important; }
+    .ka-group-b td { background: #fff7ed !important; }
+    .ka-group-c td { background: #f0fdf4 !important; }
+    .ka-group-d td { background: #fdf4ff !important; }
+    .ka-warn td { background: #fff1f2 !important; border-left: 3px solid var(--red); }
+    .overview-modal { position: fixed; inset: 0; z-index: 50; background: rgba(4,11,22,0.82); backdrop-filter: blur(10px); display: none; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; }
+    .overview-modal.is-open { display: flex; }
+    .overview-grid { width: 100%; max-width: 1180px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; }
+    .overview-thumb { text-align: left; background: #10233d; border: 1px solid rgba(148,163,184,0.24); border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; color: #e2e8f0; cursor: pointer; }
+    .overview-thumb:hover { background: #17345b; border-color: var(--cyan-bright); }
+    .overview-thumb.is-current { background: rgba(0,87,184,0.35); border-color: var(--cyan-bright); box-shadow: 0 0 0 2px rgba(56,189,248,0.35); }
+    .overview-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #7dd3fc; }
+    .overview-time { font-family: var(--font-mono); font-size: 10px; color: #94a3b8; }
+    .overview-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; }
+    .overview-title { font-size: 12.5px; font-weight: 600; color: #f1f5f9; line-height: 1.3; }
+    :focus-visible { outline: 2px solid var(--cyan-bright); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } #bg-webgl-canvas { display: none; } }
+    @media (max-width: 1100px) { .split-60-40, .split-55-45, .split-50-50, .grid-4 { grid-template-columns: 1fr; } .slide { padding: 14px 18px 10px; } }
+  </style>
+</head>
+<body>
+<canvas id="bg-webgl-canvas" aria-hidden="true"></canvas>
+<div class="deck-viewport">
+
+<!-- ════════════════════════════════════════════
+     SLIDE 1 — COVER
+════════════════════════════════════════════ -->
+<section class="slide cover active" data-slide="1" data-time="00:00" data-section="Mở đầu" data-title="Dựa trên cơ sở pháp lý nào, chúng ta được dùng dữ liệu?">
+  <div class="top-bar">
+    <span>AI20K · Track 5 · Ngày 6 · CaseCo Privacy Lab</span>
+    <span class="tag tag-red">8 phút · Luật 91/2025/QH15</span>
+  </div>
+  <div class="body-area" style="justify-content:center; gap:14px;">
+    <span class="tag tag-gold">Lab 6 · DPIA FaceCheck & SafeScore</span>
+    <h1>Dựa trên cơ sở<br>pháp lý nào,<br>chúng ta được dùng dữ liệu?</h1>
+    <p style="font-size:16.5px; max-width:960px; line-height:1.5;">
+      CaseCo — ứng dụng đặt xe hư cấu — muốn làm <strong>8 việc xử lý dữ liệu</strong>,
+      triển khai <strong>FaceCheck + SafeScore</strong> cho 15.000 tài xế,
+      và phải trả lời <strong>8 yêu cầu của khách</strong> đúng hạn theo Nghị định 356/2025.
+    </p>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="glass-card">
+        <div style="font-size:11.5px; color:#94a3b8; font-weight:700; letter-spacing:0.04em;">HOẠT ĐỘNG XỬ LÝ</div>
+        <div class="kpi-num" style="font-size:36px; font-weight:700; color:#fff; margin-top:4px;">8</div>
+        <div style="font-size:12px; color:#94a3b8;">H1–H8 · 4 được · 4 không</div>
+      </div>
+      <div class="glass-card" style="border-color:rgba(251,113,133,0.35);">
+        <div style="font-size:11.5px; color:#fda4af; font-weight:700; letter-spacing:0.04em;">RỦI RO DPIA</div>
+        <div class="kpi-num" style="font-size:36px; font-weight:700; color:#fecdd3; margin-top:4px;">6</div>
+        <div style="font-size:12px; color:#fda4af;">cao nhất 6 → 3 sau biện pháp</div>
+      </div>
+      <div class="glass-card" style="border-color:rgba(251,191,36,0.35);">
+        <div style="font-size:11.5px; color:#fde68a; font-weight:700; letter-spacing:0.04em;">KẾT LUẬN DPIA</div>
+        <div class="kpi-num" style="font-size:19px; font-weight:700; color:#fef08a; margin-top:4px; line-height:1.2;">CHẤP NHẬN<br>CÓ ĐIỀU KIỆN</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Luật 91/2025/QH15 · Nghị định 356/2025/NĐ-CP · Nghị định 330/2026/NĐ-CP</span>
+    <span>Slide 1 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 2 — CƠ SỞ PHÁP LÝ 8 VIỆC
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="2" data-time="01:00" data-section="Cơ sở pháp lý" data-title="8 việc CaseCo muốn làm — được hay không?">
+  <div class="top-bar">
+    <span>Chu trình 1 · Cơ sở pháp lý</span>
+    <span>01:00 – 02:30</span>
+  </div>
+  <h2>8 việc CaseCo muốn làm — được hay không?</h2>
+  <div class="body-area">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:38px;">Mã</th>
+          <th>Hoạt động</th>
+          <th style="width:72px;">Kết luận</th>
+          <th>Cơ sở (Luật 91)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>H1</strong></td>
+          <td>Dùng vị trí đón, trả để ghép tài xế và tính cước</td>
+          <td><span class="tag tag-green" style="font-size:10px;">ĐƯỢC</span></td>
+          <td>Điều 19.1.d — thỏa thuận dịch vụ</td>
+        </tr>
+        <tr>
+          <td><strong>H2</strong></td>
+          <td>Gửi SMS khuyến mãi cho khách <em>chưa</em> bật ô nhận tiếp thị</td>
+          <td><span class="tag tag-red" style="font-size:10px;">KHÔNG</span></td>
+          <td style="color:var(--red);">Không có cơ sở — chưa đồng ý</td>
+        </tr>
+        <tr>
+          <td><strong>H3</strong></td>
+          <td>Đọc danh bạ để gợi ý "mời bạn bè", ô cho phép bật sẵn</td>
+          <td><span class="tag tag-red" style="font-size:10px;">KHÔNG</span></td>
+          <td style="color:var(--red);">Ô bật sẵn ≠ hành động khẳng định (Điều 9.2)</td>
+        </tr>
+        <tr>
+          <td><strong>H4</strong></td>
+          <td>Cung cấp hành trình cho cơ quan điều tra theo văn bản yêu cầu</td>
+          <td><span class="tag tag-green" style="font-size:10px;">ĐƯỢC</span></td>
+          <td>Điều 19.1.b — phòng chống tội phạm</td>
+        </tr>
+        <tr>
+          <td><strong>H5</strong></td>
+          <td>Bán lịch sử chuyến cho công ty bảo hiểm định giá phí xe</td>
+          <td><span class="tag tag-red" style="font-size:10px;">KHÔNG</span></td>
+          <td style="color:var(--red);">Không có cơ sở — sai mục đích gốc</td>
+        </tr>
+        <tr>
+          <td><strong>H6</strong></td>
+          <td>Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi nghỉ, "phòng khi cần"</td>
+          <td><span class="tag tag-red" style="font-size:10px;">KHÔNG</span></td>
+          <td style="color:var(--red);">Vi phạm nguyên tắc lưu có thời hạn</td>
+        </tr>
+        <tr>
+          <td><strong>H7</strong></td>
+          <td>Dùng số chuyến đã gộp theo quận (không còn từng người) để điều phối</td>
+          <td><span class="tag tag-green" style="font-size:10px;">ĐƯỢC</span></td>
+          <td>Dữ liệu đã ẩn danh → không còn là DLCN</td>
+        </tr>
+        <tr>
+          <td><strong>H8</strong></td>
+          <td>Khách bấm SOS: gửi vị trí thời gian thực cho người thân</td>
+          <td><span class="tag tag-green" style="font-size:10px;">ĐƯỢC</span></td>
+          <td>Điều 19.1.a — bảo vệ tính mạng</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="banner">
+      <strong>Bài học:</strong> Cùng loại dữ liệu, <em>mục đích khác nhau → cơ sở pháp lý khác nhau.</em>
+      H1 (vận hành chuyến) = ĐƯỢC · H5 (bán cho bảo hiểm) = KHÔNG.
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Luật 91/2025, Điều 9 và Điều 19 · ngay-06/co-so-phap-ly.csv</span>
+    <span>Slide 2 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 3 — 4 MÀN HÌNH ĐỒNG Ý
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="3" data-time="02:30" data-section="Đồng ý" data-title="Màn hình đồng ý nào hợp lệ?">
+  <div class="top-bar">
+    <span>Chu trình 1 · Sự đồng ý</span>
+    <span>02:30 – 03:30</span>
+  </div>
+  <h2>Trong 4 màn hình xin đồng ý — chỉ 1 hợp lệ</h2>
+  <div class="body-area">
+    <div class="grid-2">
+      <div class="card card-accent-red">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <span class="tag tag-red">A · Màn hình chào</span>
+          <span style="font-size:11px; color:var(--red); font-weight:700;">✗ 5/5 điều kiện hỏng</span>
+        </div>
+        <p><em>"Bằng việc tiếp tục sử dụng…"</em> — không ô tick, gộp nhiều mục đích, không nêu cách rút. <strong>Im lặng không phải đồng ý.</strong></p>
+      </div>
+      <div class="card card-accent-green">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <span class="tag tag-green">B · Cài đặt SMS</span>
+          <span style="font-size:11px; color:var(--green); font-weight:700;">✓ Hợp lệ</span>
+        </div>
+        <p>Ô <strong>chưa tick sẵn</strong>, một mục đích, giải thích rõ, tắt bất cứ lúc nào. Từ chối không ảnh hưởng đặt xe.</p>
+      </div>
+      <div class="card card-accent-gold">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <span class="tag tag-gold">C · FaceCheck (tài xế)</span>
+          <span style="font-size:11px; color:var(--gold); font-weight:700;">✗ Không tự nguyện</span>
+        </div>
+        <p>Bấm <em>"Để sau"</em> → không nhận được chuyến nào. Tài xế phụ thuộc kinh tế → <strong>sự đồng ý không tự nguyện</strong> theo Điều 9.</p>
+      </div>
+      <div class="card card-accent-red">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+          <span class="tag tag-red">D · Mời bạn bè</span>
+          <span style="font-size:11px; color:var(--red); font-weight:700;">✗ 2 điều kiện hỏng</span>
+        </div>
+        <p>Ô <strong>bật sẵn</strong> + rút lại chỉ qua email xử lý 30 ngày làm việc. Không khẳng định rõ ràng; không dễ rút bằng lúc cho.</p>
+      </div>
+    </div>
+    <div class="banner">
+      <strong>5 điều kiện đồng ý hợp lệ (Điều 9):</strong>
+      <em>Tự nguyện · Từng mục đích · Biết rõ · Hành động khẳng định · Rút được dễ dàng</em>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Luật 91/2025, Điều 9 khoản 2 · ngay-06/dong-y.csv</span>
+    <span>Slide 3 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 4 — YÊU CẦU CHỦ THỂ + BẢN ĐỒ
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="4" data-time="03:30" data-section="Yêu cầu chủ thể" data-title="8 yêu cầu của khách — đúng hạn chưa?">
+  <div class="top-bar">
+    <span>Chu trình 2 · Quyền của chủ thể</span>
+    <span>03:30 – 04:45</span>
+  </div>
+  <h2>8 yêu cầu của khách — đúng hạn chưa?</h2>
+  <div class="body-area">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Loại</th>
+          <th>Hạn thực hiện</th>
+          <th>Tình trạng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Y01</strong></td><td>Rút đồng ý tiếp thị</td><td>13/12 (20 ngày)</td>
+          <td><span class="tag tag-green" style="font-size:10px;">Đúng hạn</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y02</strong></td><td>Xóa toàn bộ</td><td>05/12 (30 ngày)</td>
+          <td><span class="tag tag-red" style="font-size:10px;">Phản hồi trễ 3 ngày</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y03</strong></td><td>Xem toàn bộ</td><td>11/12 (15 ngày)</td>
+          <td><span class="tag tag-green" style="font-size:10px;">Đúng hạn</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y04</strong></td><td>Sửa số điện thoại</td><td>16/12 (15 ngày)</td>
+          <td><span class="tag tag-green" style="font-size:10px;">Đúng hạn</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y05</strong></td><td>Phản đối dùng để huấn luyện</td><td>12/12 (15 ngày)</td>
+          <td><span class="tag tag-gold" style="font-size:10px;">Phản hồi trễ 1 ngày · Đang xử lý</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y06</strong></td><td>Rút đồng ý tiếp thị</td><td>23/12 (20 ngày)</td>
+          <td><span class="tag tag-red" style="font-size:10px;">Chưa phản hồi · TRỄ</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y07</strong></td><td>Cung cấp toàn bộ</td><td>01/12 (15 ngày)</td>
+          <td><span class="tag tag-green" style="font-size:10px;">Đúng hạn</span></td>
+        </tr>
+        <tr>
+          <td><strong>Y08</strong></td><td>Xóa toàn bộ</td><td>30/12 (30 ngày)</td>
+          <td><span class="tag tag-cyan" style="font-size:10px;">Đang xử lý · Còn 22 ngày</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="banner-crimson banner">
+      <strong>Bản sao "ẩn" phát hiện từ lineage:</strong> <em>file_excel_doi_tac</em> — nhân viên xuất Excel gửi đối tác bảo hiểm tháng 9/2026 mà bản đồ ban đầu không có. Y02 xóa sẽ bỏ sót bản sao này.
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Nghị định 356/2025, Điều 5 · ngay-06/ban-do-muc-dich.csv</span>
+    <span>Slide 4 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 5 — k-ẨN DANH
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="5" data-time="04:45" data-section="k-ẩn danh" data-title="Bảng 12 dòng — đạt 3-ẩn danh nhưng vẫn lộ">
+  <div class="top-bar">
+    <span>Chu trình 3 · k-ẩn danh</span>
+    <span>04:45 – 05:45</span>
+  </div>
+  <h2>Bảng 12 dòng đạt 3-ẩn danh — nhưng vẫn có thể lộ</h2>
+  <div class="body-area">
+    <div class="split-60-40" style="flex:1;">
+      <div class="col-stack">
+        <table>
+          <thead>
+            <tr>
+              <th>Tuổi (gộp)</th><th>Quận</th><th>Giới tính</th><th>Điểm đến</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ka-group-a"><td>20–29</td><td>Quận 1</td><td>Nữ</td><td>Trường ĐH Kinh tế</td></tr>
+            <tr class="ka-group-a"><td>20–29</td><td>Quận 1</td><td>Nữ</td><td>Bệnh viện Từ Dũ</td></tr>
+            <tr class="ka-group-a"><td>20–29</td><td>Quận 1</td><td>Nữ</td><td>Phòng gym Q1</td></tr>
+            <tr class="ka-group-b"><td>30–39</td><td>Quận 1</td><td>Nam</td><td>Sân bay</td></tr>
+            <tr class="ka-group-b"><td>30–39</td><td>Quận 1</td><td>Nam</td><td>Văn phòng Q3</td></tr>
+            <tr class="ka-group-b"><td>30–39</td><td>Quận 1</td><td>Nam</td><td>Bệnh viện Ung bướu</td></tr>
+            <tr class="ka-group-c"><td>20–29</td><td>Quận 3</td><td>Nam</td><td>Quán cà phê Q3</td></tr>
+            <tr class="ka-group-c"><td>20–29</td><td>Quận 3</td><td>Nam</td><td>Sân bay</td></tr>
+            <tr class="ka-group-c"><td>20–29</td><td>Quận 3</td><td>Nam</td><td>Trường ĐH Bách khoa</td></tr>
+            <tr class="ka-warn"><td>30–39</td><td>Quận 3</td><td>Nữ</td><td>Bệnh viện Ung bướu</td></tr>
+            <tr class="ka-warn"><td>30–39</td><td>Quận 3</td><td>Nữ</td><td>Bệnh viện Ung bướu</td></tr>
+            <tr class="ka-warn"><td>30–39</td><td>Quận 3</td><td>Nữ</td><td>Bệnh viện Ung bướu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col-stack">
+        <div class="card card-accent-green">
+          <span class="tag tag-green">Kết quả</span>
+          <h3 style="margin-top:5px;">k = 3 · l = 1 · ĐẠT</h3>
+          <p>Mỗi nhóm có ít nhất 3 người. Không bỏ dòng nào (0%).</p>
+          <p style="margin-top:4px;"><strong>Quy tắc:</strong> tuổi theo khoảng 10 năm, quận và giới tính giữ nguyên.</p>
+        </div>
+        <div class="card card-accent-red">
+          <span class="tag tag-red">Vẫn có thể lộ!</span>
+          <h3 style="margin-top:5px;">Nhóm 30–39 · Quận 3 · Nữ</h3>
+          <p>Cả 3 người đều đến <strong>Bệnh viện Ung bướu</strong> → l = 1, thiếu l-đa dạng.</p>
+          <p style="margin-top:4px;">Người quan sát biết giới tính, quận, nhóm tuổi có thể suy ra tình trạng sức khỏe nhạy cảm của cả 3 người.</p>
+        </div>
+        <div class="banner">
+          <strong>k-ẩn danh đủ chưa?</strong> k ≥ 3 chặn được định danh lại từng người, nhưng <em>l-đa dạng</em> mới chặn được suy luận về nhóm đặc điểm nhạy cảm.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Sweeney (2002) k-ẩn danh · ngay-06/khai-quat.json · ket-qua/cong-bo-12.csv</span>
+    <span>Slide 5 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 6 — LUỒNG DỮ LIỆU DPIA
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="6" data-time="05:45" data-section="DPIA · Luồng" data-title="FaceCheck & SafeScore — dữ liệu đi đâu?">
+  <div class="top-bar">
+    <span>Lab 6 · DPIA · Bước 1–3</span>
+    <span>05:45 – 06:45</span>
+  </div>
+  <h2>FaceCheck &amp; SafeScore — dữ liệu đi đâu?</h2>
+  <div class="body-area">
+    <div class="split-55-45" style="flex:1;">
+      <div class="col-stack">
+        <!-- Flow diagram -->
+        <div class="flow-row" style="flex-wrap:wrap; gap:5px;">
+          <div class="flow-step" style="border-color:var(--citi-blue); min-width:90px;">
+            <span class="tag tag-navy" style="font-size:9.5px;">App tài xế</span>
+            <p style="font-size:11.5px; margin-top:3px;">Chụp ảnh mặt · GPS · Cảm biến</p>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step" style="border-color:var(--citi-blue); min-width:90px;">
+            <span class="tag tag-navy" style="font-size:9.5px;">Kho tài xế (VN)</span>
+            <p style="font-size:11.5px; margin-top:3px;">Lưu tạm · xử lý SafeScore</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--red);">⇒</div>
+          <div class="flow-step danger" style="min-width:90px;">
+            <span class="tag tag-red" style="font-size:9.5px;">FaceCheck SG</span>
+            <p style="font-size:11.5px; margin-top:3px;">ảnh mặt + CCCD · Singapore</p>
+          </div>
+        </div>
+        <div class="flow-row" style="flex-wrap:wrap; gap:5px;">
+          <div class="flow-step" style="border-color:var(--citi-blue); min-width:90px;">
+            <span class="tag tag-navy" style="font-size:9.5px;">SDK bên thứ 3</span>
+            <p style="font-size:11.5px; margin-top:3px;">Danh bạ · Danh sách app</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--gold);">→</div>
+          <div class="flow-step" style="border-color:var(--gold); background:var(--gold-soft); min-width:90px;">
+            <span class="tag tag-gold" style="font-size:9.5px;">Thu thừa!</span>
+            <p style="font-size:11.5px; margin-top:3px;">Không mục đích nào cần 2 trường này</p>
+          </div>
+          <div class="flow-arrow" style="color:var(--red);">⇒</div>
+          <div class="flow-step danger" style="min-width:90px;">
+            <span class="tag tag-red" style="font-size:9.5px;">Sao lưu SG</span>
+            <p style="font-size:11.5px; margin-top:3px;">Toàn kho · đám mây Singapore</p>
+          </div>
+        </div>
+        <div class="banner-crimson banner" style="font-size:12.5px;">
+          <strong>2 chặng ra nước ngoài</strong> với sinh trắc học và GPS →
+          cần báo cáo <em>Mẫu số 09</em> lên A05 (Bộ Công an) trong 60 ngày.
+        </div>
+      </div>
+      <div class="three-stage-wrap">
+        <div class="three-stage-header">
+          <div class="three-stage-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+            <span>Luồng · Nhạy cảm</span>
+          </div>
+          <div class="three-stage-actions">
+            <button type="button" class="stage-btn is-active" data-action="stage-mode" data-mode="A">Luồng</button>
+            <button type="button" class="stage-btn" data-action="stage-mode" data-mode="B">Rủi ro</button>
+          </div>
+        </div>
+        <div class="three-stage-host" data-three-scene="slide6" id="stage-slide6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Luật 91/2025, Điều 20 · Nghị định 356/2025, Điều 18 · ngay-06/luong-du-lieu.csv</span>
+    <span>Slide 6 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 7 — MA TRẬN RỦI RO
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="7" data-time="06:45" data-section="DPIA · Rủi ro" data-title="6 rủi ro cho tài xế — trước và sau biện pháp">
+  <div class="top-bar">
+    <span>Lab 6 · DPIA · Bước 4–5</span>
+    <span>06:45 – 07:30</span>
+  </div>
+  <h2>6 rủi ro cho tài xế — trước và sau biện pháp</h2>
+  <div class="body-area">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Rủi ro</th>
+          <th>Loại</th>
+          <th style="width:60px; text-align:center;">Trước</th>
+          <th>Biện pháp chính</th>
+          <th style="width:55px; text-align:center;">Sau</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>R1</strong></td>
+          <td>Ảnh khuôn mặt bị lộ từ FaceCheck</td>
+          <td><span class="tag tag-red" style="font-size:9.5px;">Lộ lọt</span></td>
+          <td><div class="risk-crit risk-cell">6</div></td>
+          <td>HĐ xử lý dữ liệu; xóa ảnh trong 24 giờ</td>
+          <td><div class="risk-mid risk-cell">3</div></td>
+        </tr>
+        <tr>
+          <td><strong>R2</strong></td>
+          <td>Sao lưu Singapore bị xâm phạm</td>
+          <td><span class="tag tag-gold" style="font-size:9.5px;">Chuyển NN</span></td>
+          <td><div class="risk-crit risk-cell">6</div></td>
+          <td>Mã hóa AES-256 + nộp Mẫu 09 lên A05</td>
+          <td><div class="risk-low risk-cell">2</div></td>
+        </tr>
+        <tr>
+          <td><strong>R3</strong></td>
+          <td>Điểm sai → khóa tài khoản nhầm</td>
+          <td><span class="tag tag-red" style="font-size:9.5px;">QĐ tự động</span></td>
+          <td><div class="risk-crit risk-cell">6</div></td>
+          <td>Khiếu nại 5 ngày; người xem xét lại mọi ca khóa</td>
+          <td><div class="risk-mid risk-cell">3</div></td>
+        </tr>
+        <tr>
+          <td><strong>R4</strong></td>
+          <td>SDK thu danh bạ + danh sách app không cần</td>
+          <td><span class="tag tag-gold" style="font-size:9.5px;">Thu thừa</span></td>
+          <td><div class="risk-crit risk-cell">6</div></td>
+          <td>Tắt 2 tính năng trong cấu hình SDK</td>
+          <td><div class="risk-low risk-cell">2</div></td>
+        </tr>
+        <tr>
+          <td><strong>R5</strong></td>
+          <td>Tài xế không biết bị quét mặt và tính điểm</td>
+          <td><span class="tag tag-gold" style="font-size:9.5px;">Không minh bạch</span></td>
+          <td><div class="risk-mid risk-cell">4</div></td>
+          <td>Thông báo rõ trước khi bật; cập nhật chính sách</td>
+          <td><div class="risk-low risk-cell">2</div></td>
+        </tr>
+        <tr>
+          <td><strong>R6</strong></td>
+          <td>Ảnh và GPS lưu vô thời hạn sau khi nghỉ</td>
+          <td><span class="tag tag-gold" style="font-size:9.5px;">Lưu quá hạn</span></td>
+          <td><div class="risk-crit risk-cell">6</div></td>
+          <td>Tự động xóa ảnh sau 90 ngày; GPS sau 2 năm</td>
+          <td><div class="risk-low risk-cell">2</div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="banner" style="font-size:12.5px;">
+      <strong>Điểm rủi ro = Khả năng × Mức hại (1–3).</strong>
+      Điểm ≥ 4 bắt buộc có biện pháp và owner. Rủi ro còn lại cao nhất: <em>3 (R1 và R3)</em>.
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>ngay-06/rui-ro.csv · ket-qua/dpia-tom-tat.md</span>
+    <span>Slide 7 / 8</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SLIDE 8 — KẾT LUẬN DPIA
+════════════════════════════════════════════ -->
+<section class="slide" data-slide="8" data-time="07:30" data-section="Kết luận" data-title="DPIA: Chấp nhận có điều kiện — 5 điều kiện">
+  <div class="top-bar">
+    <span>Kết luận · Lab 6 + Capstone</span>
+    <span>07:30 – 08:00</span>
+  </div>
+  <h2>DPIA: Chấp nhận có điều kiện — 5 điều kiện phải đáp ứng trước khi ra mắt</h2>
+  <div class="body-area">
+    <div class="grid-2">
+      <div class="col-stack">
+        <div class="card card-accent-red">
+          <h3>🔴 5 điều kiện bắt buộc</h3>
+          <ul class="clean" style="margin-top:6px;">
+            <li>Bỏ điều khoản FaceCheck dùng ảnh để huấn luyện mô hình</li>
+            <li>Chỉ gửi <code>anh_cccd</code> sang FaceCheck lần đầu tiên</li>
+            <li>Tắt SDK thu danh bạ và danh sách ứng dụng</li>
+            <li>Nộp báo cáo Mẫu 09 lên A05 trước khi ra mắt</li>
+            <li>SafeScore chỉ ghi GPS khi chuyến đang diễn ra</li>
+          </ul>
+        </div>
+        <div class="card card-accent-gold">
+          <h3>🟡 Capstone: Bán lịch sử chuyến → DỪNG</h3>
+          <ul class="clean" style="margin-top:6px;">
+            <li>Phát hiện từ lineage: <code>file_excel_doi_tac</code></li>
+            <li>Không có cơ sở pháp lý — H5 đã kết luận KHÔNG</li>
+            <li>Dừng ngay; yêu cầu bảo hiểm xác nhận xóa</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-stack">
+        <div class="card card-accent-green">
+          <h3>🟢 Những gì đã đạt</h3>
+          <ul class="clean" style="margin-top:6px;">
+            <li>labkit + labkit --capstone: <strong>Sẵn sàng nộp</strong></li>
+            <li>k-ẩn danh k=3 đạt; l-đa dạng = 1 (cần cải thiện)</li>
+            <li>8/8 hoạt động có cơ sở pháp lý rõ ràng</li>
+            <li>Bản đồ 10 hệ thống kể cả bản sao ẩn</li>
+          </ul>
+        </div>
+        <div class="banner">
+          <strong>Kết luận DPIA:</strong> <em>CHAP_NHAN_CO_DIEU_KIEN</em><br>
+          Rủi ro còn lại cao nhất <em>3</em> — chấp nhận vì dữ liệu sinh trắc bắt buộc rời hạ tầng để xác thực; giảm thêm bằng hợp đồng và xóa trong 24 giờ.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="card" style="flex:1; min-width:120px; text-align:center; padding:8px;">
+            <div style="font-size:11px; color:var(--muted); font-weight:700;">OWNER KÝ</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-top:3px;">Trưởng vận hành tài xế</div>
+          </div>
+          <div class="card" style="flex:1; min-width:120px; text-align:center; padding:8px;">
+            <div style="font-size:11px; color:var(--muted); font-weight:700;">DPO</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-top:3px;">Trưởng pháp chế dữ liệu</div>
+          </div>
+          <div class="card" style="flex:1; min-width:120px; text-align:center; padding:8px;">
+            <div style="font-size:11px; color:var(--muted); font-weight:700;">NGÀY</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--navy); margin-top:3px;">2026-12-07</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Luật 91/2025, Điều 21 · Nghị định 356/2025, Điều 19 · ngay-06/dpia.md</span>
+    <span>Slide 8 / 8</span>
+  </div>
+</section>
+
+</div><!-- /.deck-viewport -->
+
+<!-- HUD -->
+<div class="presenter-hud">
+  <div class="btn-group">
+    <button type="button" id="btn-prev">◀ Trước</button>
+    <button type="button" id="btn-next">Sau ▶</button>
+    <span id="slideCounter" style="margin-left:8px; font-weight:700; font-family:var(--font-mono); color:#7dd3fc; font-size:12px;">Slide 1 / 8</span>
+  </div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-fill" id="progressBar" style="width:12.5%;"></div>
+  </div>
+  <div class="btn-group">
+    <span id="timerDisplay" style="font-family:var(--font-mono); font-weight:700; color:#fde68a; font-size:12px;">00:00 / 08:00</span>
+    <button type="button" id="btn-timer-toggle">▶ Bắt đầu</button>
+    <button type="button" id="btn-timer-reset">↺ Đặt lại</button>
+    <button type="button" id="btn-grid">⊞ Tổng quan (G)</button>
+    <button type="button" id="btn-3d-toggle">3D: Bật</button>
+    <button type="button" id="btn-full">⤢ Toàn màn hình (F)</button>
+  </div>
+</div>
+
+<!-- Overview modal -->
+<div class="overview-modal" id="overviewModal" aria-hidden="true">
+  <div style="width:100%; max-width:1180px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+      <h2 style="color:#fff; margin:0; font-family:var(--font-display); font-size:20px;">Tổng quan tất cả slide</h2>
+      <button type="button" class="stage-btn" id="btn-close-grid">✕ Đóng (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var slides = Array.from(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var noMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  var is3D = !noMotion;
+  var btnPrev = document.getElementById('btn-prev');
+  var btnNext = document.getElementById('btn-next');
+  var counter = document.getElementById('slideCounter');
+  var progBar = document.getElementById('progressBar');
+  var timerEl = document.getElementById('timerDisplay');
+  var btnTog = document.getElementById('btn-timer-toggle');
+  var btnReset = document.getElementById('btn-timer-reset');
+  var btnGrid = document.getElementById('btn-grid');
+  var btnClose = document.getElementById('btn-close-grid');
+  var modal = document.getElementById('overviewModal');
+  var grid = document.getElementById('overviewGrid');
+  var btn3D = document.getElementById('btn-3d-toggle');
+  var btnFull = document.getElementById('btn-full');
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, idx));
+    slides[current].classList.add('active');
+    counter.textContent = 'Slide ' + (current + 1) + ' / ' + total;
+    progBar.style.width = ((current + 1) / total * 100).toFixed(2) + '%';
+    updateOverviewHighlight();
+    if (is3D) spawnSlideScene(slides[current]);
+    setAmbientMode(modeForSlide(current + 1));
+  }
+  btnPrev.addEventListener('click', function () { goTo(current - 1); });
+  btnNext.addEventListener('click', function () { goTo(current + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'g' || e.key === 'G') toggleModal(!isOpen());
+    if (e.key === 'f' || e.key === 'F') toggleFS();
+    if (e.key === 'Escape') { if (isOpen()) toggleModal(false); }
+  });
+
+  function isOpen() { return modal.classList.contains('is-open'); }
+  function toggleModal(open) { modal.classList.toggle('is-open', open); modal.setAttribute('aria-hidden', open ? 'false' : 'true'); }
+  function buildGrid() {
+    grid.innerHTML = '';
+    slides.forEach(function (sl, i) {
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'overview-thumb' + (i === current ? ' is-current' : '');
+      card.innerHTML = '<div style="display:flex;justify-content:space-between;"><span class="overview-num">#' + (sl.dataset.slide || i + 1) + '</span><span class="overview-time">' + (sl.dataset.time || '') + '</span></div><div class="overview-section">' + (sl.dataset.section || '') + '</div><div class="overview-title">' + (sl.dataset.title || 'Slide ' + (i + 1)) + '</div>';
+      card.addEventListener('click', function () { goTo(i); toggleModal(false); });
+      grid.appendChild(card);
+    });
+  }
+  function updateOverviewHighlight() {
+    Array.from(grid.querySelectorAll('.overview-thumb')).forEach(function (c, i) { c.classList.toggle('is-current', i === current); });
+  }
+  btnGrid.addEventListener('click', function () { buildGrid(); toggleModal(!isOpen()); });
+  btnClose.addEventListener('click', function () { toggleModal(false); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) toggleModal(false); });
+
+  /* Timer — 8 phút */
+  var running = false, elapsed = 0, lastTick = 0, rafId = 0;
+  var TOTAL_MS = 8 * 60 * 1000;
+  function fmt(ms) { var s = Math.max(0, Math.floor(ms / 1000)); var m = Math.floor(s / 60); s = s % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function renderTimer() { var sec = Math.floor(elapsed / 1000); timerEl.textContent = fmt(elapsed) + ' / 08:00'; timerEl.style.color = sec >= 480 ? '#ef4444' : sec >= 420 ? '#f59e0b' : '#fde68a'; }
+  function tick() { if (!running) return; var now = performance.now(); elapsed += now - lastTick; lastTick = now; renderTimer(); rafId = requestAnimationFrame(tick); }
+  btnTog.addEventListener('click', function () { running = !running; btnTog.textContent = running ? '⏸ Tạm dừng' : '▶ Bắt đầu'; if (running) { lastTick = performance.now(); rafId = requestAnimationFrame(tick); } else cancelAnimationFrame(rafId); });
+  btnReset.addEventListener('click', function () { running = false; cancelAnimationFrame(rafId); elapsed = 0; btnTog.textContent = '▶ Bắt đầu'; renderTimer(); });
+
+  function toggleFS() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); else document.exitFullscreen().catch(function () {}); } catch (e) {} }
+  btnFull.addEventListener('click', toggleFS);
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-action="stage-mode"]');
+    if (!btn) return;
+    var actions = btn.closest('.three-stage-actions');
+    if (actions) actions.querySelectorAll('.stage-btn').forEach(function (b) { b.classList.remove('is-active'); });
+    btn.classList.add('is-active');
+  });
+
+  btn3D.addEventListener('click', function () {
+    is3D = !is3D; btn3D.textContent = '3D: ' + (is3D ? 'Bật' : 'Tắt');
+    var bgC = document.getElementById('bg-webgl-canvas');
+    if (bgC) bgC.style.opacity = is3D ? '0.55' : '0';
+    if (is3D) { initAmbient(); spawnSlideScene(slides[current]); }
+  });
+
+  /* ── Ambient WebGL ── */
+  var ambR=null, ambS=null, ambCam=null, ambPts=null, ambRaf=0, ambMode='intro', ambClock=0;
+  var BOKEH=64, MOTE=42, TOTAL=BOKEH+MOTE;
+  var pCur=[], pTgt=[];
+  function modeForSlide(n) { if(n<=1) return 'intro'; if(n<=3) return 'chaos'; if(n<=6) return 'grid'; return 'flow'; }
+  function pal(mode) {
+    var P={intro:{r:[0.08,0.00,0.98],g:[0.48,0.76,0.78],b:[0.94,0.96,0.24],ao:0.44},chaos:{r:[0.88,0.95,0.98],g:[0.24,0.58,0.40],b:[0.28,0.12,0.18],ao:0.30},grid:{r:[0.03,0.14,0.38],g:[0.72,0.44,0.84],b:[0.94,0.90,0.99],ao:0.32},flow:{r:[0.06,0.04,0.96],g:[0.73,0.68,0.76],b:[0.51,0.80,0.20],ao:0.36}};
+    return P[mode]||P.flow;
+  }
+  function frac(v){return v-Math.floor(v);}
+  function tgts(mode){var o=[];for(var i=0;i<TOTAL;i++){var iM=i>=BOKEH,r1=frac(Math.sin(i*12.9898+0.5)*43758.5),r2=frac(Math.sin(i*78.233+1.3)*43758.5),r3=frac(Math.sin(i*39.425+2.7)*43758.5),x=0,y=0,z=0;if(mode==='intro'){var ang=(i/TOTAL)*Math.PI*2+r1*0.65,rad=(iM?7.5:10.5)+r2*13.5;x=Math.cos(ang)*rad*1.45;y=Math.sin(ang*0.7)*9.5+(r3-0.5)*8;z=Math.sin(ang)*rad*0.6-5;}else if(mode==='chaos'){x=(r1-0.5)*38;y=(r2-0.5)*22;z=(r3-0.5)*18-5;}else if(mode==='grid'){var idx=iM?i-BOKEH:i,cols=iM?7:8,rows=iM?3:4,pp=cols*rows,lay=Math.floor(idx/pp),rem=idx%pp;x=(rem%cols-(cols-1)/2)*(iM?4.4:4.1)+(iM?1.2:0);y=(Math.floor(rem/cols)-(rows-1)/2)*(iM?4.2:3.7);z=(lay-0.5)*5.5-(iM?2:4.5);}else{var lane=i%5,step=Math.floor(i/5),t=step/Math.ceil(TOTAL/5);x=(t-0.5)*36;y=(lane-2)*3.2+Math.sin(t*Math.PI*2+lane*0.8)*1.6;z=Math.cos(t*Math.PI*2+lane)*4-4;}o.push({x:x,y:y,z:z,r1:r1,r2:r2,r3:r3});}return o;}
+  function setAmbientMode(m){if(m===ambMode)return;ambMode=m;pTgt=tgts(m);}
+  function initAmbient(){
+    if(!window.THREE)return;
+    var canvas=document.getElementById('bg-webgl-canvas');if(!canvas)return;
+    if(ambR){ambR.dispose();if(ambS)ambS.clear();}
+    var w=window.innerWidth,h=window.innerHeight;
+    try{ambR=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'low-power'});}catch(e){return;}
+    ambR.setPixelRatio(Math.min(window.devicePixelRatio,1.5));ambR.setSize(w,h);ambR.setClearColor(0,0);
+    ambS=new THREE.Scene();ambCam=new THREE.PerspectiveCamera(55,w/h,0.1,100);ambCam.position.set(0,0,18);
+    var tc=document.createElement('canvas');tc.width=tc.height=128;var ctx=tc.getContext('2d');
+    var g=ctx.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba(255,255,255,0.96)');g.addColorStop(0.36,'rgba(255,255,255,0.32)');g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+    var tex=new THREE.CanvasTexture(tc);tex.needsUpdate=true;
+    var geom=new THREE.BufferGeometry(),posA=new Float32Array(TOTAL*3),colA=new Float32Array(TOTAL*3),sA=new Float32Array(TOTAL);
+    var p=pal(ambMode);pTgt=tgts(ambMode);pCur=pTgt.map(function(t){return{x:t.x,y:t.y,z:t.z};});
+    for(var i=0;i<TOTAL;i++){posA[i*3]=pCur[i].x;posA[i*3+1]=pCur[i].y;posA[i*3+2]=pCur[i].z;var pick=pTgt[i].r1>p.r[2]?0:(pTgt[i].r2>0.5?1:2);colA[i*3]=p.r[pick];colA[i*3+1]=p.g[pick];colA[i*3+2]=p.b[pick];sA[i]=i>=BOKEH?(12+pTgt[i].r1*18):(22+pTgt[i].r2*48);}
+    geom.setAttribute('position',new THREE.BufferAttribute(posA,3));geom.setAttribute('color',new THREE.BufferAttribute(colA,3));geom.setAttribute('size',new THREE.BufferAttribute(sA,1));
+    var mat=new THREE.ShaderMaterial({uniforms:{uTex:{value:tex},uOpacity:{value:p.ao}},
+      vertexShader:'attribute float size;varying vec3 vColor;void main(){vColor=color;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=size*(300.0/-mv.z);}',
+      fragmentShader:'uniform sampler2D uTex;uniform float uOpacity;varying vec3 vColor;void main(){vec4 s=texture2D(uTex,gl_PointCoord);gl_FragColor=vec4(vColor,s.a*uOpacity);}',
+      transparent:true,vertexColors:true,depthWrite:false,blending:THREE.AdditiveBlending
+    });
+    ambPts=new THREE.Points(geom,mat);ambS.add(ambPts);
+    var mx=0,my=0;document.addEventListener('mousemove',function(e){mx=(e.clientX/w-0.5)*2;my=-(e.clientY/h-0.5)*2;});
+    cancelAnimationFrame(ambRaf);
+    (function loop(){
+      ambRaf=requestAnimationFrame(loop);ambClock+=0.008;
+      var pos=ambPts.geometry.attributes.position.array;
+      for(var i=0;i<TOTAL;i++){pCur[i].x+=(pTgt[i].x-pCur[i].x)*0.018;pCur[i].y+=(pTgt[i].y-pCur[i].y)*0.018;pCur[i].z+=(pTgt[i].z-pCur[i].z)*0.018;pos[i*3]=pCur[i].x+Math.sin(ambClock+i*0.37)*0.18+mx*0.4;pos[i*3+1]=pCur[i].y+Math.cos(ambClock+i*0.29)*0.14+my*0.3;pos[i*3+2]=pCur[i].z;}
+      ambPts.geometry.attributes.position.needsUpdate=true;
+      ambCam.position.x+=(mx*1.2-ambCam.position.x)*0.04;ambCam.position.y+=(my*0.8-ambCam.position.y)*0.04;ambCam.lookAt(0,0,0);
+      ambR.render(ambS,ambCam);
+    })();
+    window.addEventListener('resize',function(){var nw=window.innerWidth,nh=window.innerHeight;ambR.setSize(nw,nh);ambCam.aspect=nw/nh;ambCam.updateProjectionMatrix();});
+  }
+
+  /* ── Per-slide 3D scene ── */
+  var renderers={};
+  function spawnSlideScene(sl){
+    if(!window.THREE||!is3D)return;
+    var host=sl.querySelector('.three-stage-host');if(!host)return;
+    var id=host.id;if(!id)return;
+    if(renderers[id])return;
+    var r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return;}
+    r.setPixelRatio(Math.min(window.devicePixelRatio,1.5));r.setClearColor(0,0);
+    var w=host.clientWidth||400,h=host.clientHeight||300;
+    r.setSize(w,h);host.appendChild(r.domElement);renderers[id]=r;
+    var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,w/h,0.1,100);cam.position.set(0,0,16);
+    sc.add(new THREE.AmbientLight(0x224488,1.2));
+    var dl=new THREE.DirectionalLight(0x06b6d4,1.8);dl.position.set(5,8,5);sc.add(dl);
+    var dl2=new THREE.DirectionalLight(0xe11d48,0.9);dl2.position.set(-6,-4,3);sc.add(dl2);
+    var spheres=[];
+    for(var i=0;i<18;i++){
+      var r2=0.18+Math.random()*0.35;
+      var mesh=new THREE.Mesh(new THREE.SphereGeometry(r2,16,16),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(Math.random()*0.4+0.5,0.9,0.55),emissive:new THREE.Color().setHSL(Math.random()*0.4+0.5,1,0.25),roughness:0.3,metalness:0.6}));
+      mesh.position.set((Math.random()-0.5)*14,(Math.random()-0.5)*8,(Math.random()-0.5)*6-2);mesh.userData={ox:mesh.position.x,oy:mesh.position.y,oz:mesh.position.z,sp:0.4+Math.random()*0.6,ph:Math.random()*Math.PI*2};
+      sc.add(mesh);spheres.push(mesh);
+    }
+    var pts=[];for(var j=0;j<3;j++){var l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:60},function(_,k){return new THREE.Vector3((k/60-0.5)*18,(j-1)*3+Math.sin(k*0.3)*0.5,0);}),),new THREE.LineBasicMaterial({color:0x06b6d4,opacity:0.18,transparent:true}));sc.add(l);}
+    var t=0;
+    (function loop(){requestAnimationFrame(loop);t+=0.016;spheres.forEach(function(m){m.position.x=m.userData.ox+Math.sin(t*m.userData.sp+m.userData.ph)*0.6;m.position.y=m.userData.oy+Math.cos(t*m.userData.sp*0.7+m.userData.ph)*0.4;m.rotation.y+=0.008;m.rotation.x+=0.004;});var cw=host.clientWidth||400,ch=host.clientHeight||300;if(r.domElement.width!==cw||r.domElement.height!==ch){r.setSize(cw,ch);cam.aspect=cw/ch;cam.updateProjectionMatrix();}r.render(sc,cam);})();
+  }
+
+  /* Init */
+  var waitThree=setInterval(function(){
+    if(!window.THREE)return;
+    clearInterval(waitThree);
+    if(is3D){initAmbient();spawnSlideScene(slides[0]);}
+  },120);
+
+})();
+</script>
+</body>
+</html>
