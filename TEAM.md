@@ -46,5 +46,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được: Cùng một loại dữ liệu (vị trí) nhưng mục đích khác nhau (vận hành chuyến vs. bán cho bảo hiểm) dẫn đến cơ sở pháp lý hoàn toàn khác nhau; không có "một đồng ý bao phủ tất cả" trong Luật 91/2025.
 ### @dungtran16042003-afk
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Rà soát issue #5: viết lại `rui-ro.csv` từ 6 lên 9 rủi ro cho tài xế, đủ 8 loại; sửa R3 cho đúng đặc tả (khóa tài khoản đến từ quét mặt không khớp 2 lần, còn điểm an toàn làm giảm ưu tiên xếp chuyến); thêm rủi ro dùng sai mục đích, nhận diện sai, GPS ngoài giờ; đổi owner gần custodian sang chức danh nghiệp vụ. Viết lại mục 6 của `dpia.md` (7 điều kiện có owner và hạn, P7 dừng, khi nào chuyển thành `DUNG`) và mục 5–6 của capstone DPIA (rủi ro cho khách, điểm sau ghi thật, kết luận Dừng kèm việc khắc phục). Có trợ lý AI hỗ trợ; mình kiểm lại trước khi đóng #5.
+- Điều học được: Biện pháp chỉ hạ được điểm rủi ro khi nó thật sự giảm khả năng hoặc mức hại. Với sinh trắc, lộ ra thì không đổi được khuôn mặt, nên hợp đồng hay mã hóa chỉ giảm khả năng, không giảm mức hại. Với dữ liệu đã gửi cho bên thứ ba, dừng chia sẻ không xóa được hậu quả đã xảy ra, nên rủi ro còn lại phải ghi thật, và đó chính là lý do kết luận "Dừng".
