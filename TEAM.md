@@ -10,10 +10,10 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | hann1holic| Lê Huy Anh| | |
-| 2 | aialphaproduct| Lưu Thanh Mỹ| | |
-| 3 | thanhnt-da| Nguyễn Trường Thành| | |
-| 4 | dungtran16042003-afk| Nguyễn Tấn Dũng| | |
+| 1 | hann1holic| Lê Huy Anh| | Kiểm tra chu trình 1 (cơ sở pháp lý, đồng ý); capstone mục 1, 2 |
+| 2 | aialphaproduct| Lưu Thanh Mỹ| | Bản nháp đầu toàn bộ Lab 6 và capstone; kiểm tra chu trình 2 (yêu cầu của chủ thể), DPIA bước 1 luồng dữ liệu, chạy `labkit` |
+| 3 | thanhnt-da| Nguyễn Trường Thành| | Kiểm tra chu trình 3 (k-ẩn danh), DPIA bước 2 và 3 (mục đích, cần thiết); mục Ngày 6 của Charter |
+| 4 | dungtran16042003-afk| Nguyễn Tấn Dũng| | Kiểm tra DPIA bước 4, 5, 6 (rủi ro, biện pháp, kết luận); capstone mục 5, 6 |
 
 
 ## Vai trong ba chu trình và Lab 6
@@ -22,10 +22,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · cơ sở pháp lý | | | |
-| Chu trình 2 · yêu cầu của chủ thể | | | |
-| Chu trình 3 · k-ẩn danh | | | |
-| Lab 6 | | | |
+| Chu trình 1 · cơ sở pháp lý | hann1holic | aialphaproduct | thanhnt-da |
+| Chu trình 2 · yêu cầu của chủ thể | aialphaproduct | thanhnt-da | dungtran16042003-afk |
+| Chu trình 3 · k-ẩn danh | thanhnt-da | dungtran16042003-afk | hann1holic |
+| Lab 6 | dungtran16042003-afk | hann1holic | aialphaproduct |
 
 ## INDIVIDUAL
 
@@ -41,8 +41,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được:
 ### @aialphaproduct
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Điền đầy đủ 8 hoạt động cơ sở pháp lý, 4 màn hình đồng ý, bản đồ 9 hệ thống, luồng dữ liệu 9 bước, 5 mục đích DPIA, 6 rủi ro, dpia.md đầy đủ, lab-6.md, capstone DPIA và mục Ngày 6 của Charter.
+- Điều học được: Cùng một loại dữ liệu (vị trí) nhưng mục đích khác nhau (vận hành chuyến vs. bán cho bảo hiểm) dẫn đến cơ sở pháp lý hoàn toàn khác nhau; không có "một đồng ý bao phủ tất cả" trong Luật 91/2025.
 ### @dungtran16042003-afk
 
 - Việc đã làm:

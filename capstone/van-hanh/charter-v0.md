@@ -1,4 +1,4 @@
-# Charter quản trị dữ liệu CaseCo · v0 · Nhóm …
+# Charter quản trị dữ liệu CaseCo · v0 · Nhóm MRX
 
 > Charter này lớn dần qua 13 ngày. Chép các mục đã nộp ở Checkpoint 1 (Ngày 2–5) từ fork Ngày 5, kể cả phần sửa theo phản hồi. Ngày 6 điền mục "Bảo vệ dữ liệu cá nhân". Các mục khác để nguyên dòng "Điền ở Ngày …".
 
@@ -54,14 +54,10 @@
 
 ## Bảo vệ dữ liệu cá nhân
 
-Điền ở Ngày 6.
-
-> Thay dòng "Điền ở Ngày 6." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Cơ sở pháp lý cho ba hoạt động xử lý chính của CaseCo, theo Luật 91/2025 (Điều 9 hoặc Điều 19): <...>
-> - Cách xin, lưu bằng chứng và cho rút lại sự đồng ý (theo từng mục đích, không mặc định): <...>
-> - Quy trình yêu cầu của chủ thể: kênh nhận, cách xác minh, owner chịu hạn, thời hạn theo Nghị định 356 Điều 5: <link ngay-06/ban-do-muc-dich.csv>
-> - Danh sách các chặng chuyển dữ liệu ra nước ngoài và tình trạng hồ sơ đánh giá: <...>
-> - DPIA đã làm, kết luận, rủi ro còn lại và người ký: <link ngay-06/dpia.md>
-> - Kỹ thuật tăng cường quyền riêng tư cho dữ liệu chia sẻ, công bố (k, l, ngưỡng gộp tối thiểu): <link ngay-06/khai-quat.json>
-> - Nhân sự bảo vệ dữ liệu cá nhân và người nhận báo cáo vi phạm: <...>
+- Cơ sở pháp lý cho ba hoạt động xử lý chính của CaseCo, theo Luật 91/2025: (1) Dùng vị trí và lịch sử chuyến để vận hành dịch vụ đặt xe — Điều 19.1.d (thực hiện thỏa thuận với khách hàng). (2) Gửi SMS khuyến mãi — Điều 9 (cần đồng ý riêng từng mục đích, ô chưa tick sẵn). (3) Cung cấp dữ liệu cho cơ quan điều tra theo văn bản yêu cầu — Điều 19.1.b (phòng chống tội phạm).
+- Cách xin, lưu bằng chứng và cho rút lại sự đồng ý: Xin đồng ý theo từng mục đích qua ô chưa tick sẵn trong app (màn hình B là mẫu hợp lệ duy nhất); lưu bằng chứng gồm thời điểm tick và phiên bản nội dung đồng ý; rút lại bằng cách tắt ô trong app, ngừng xử lý trong ngày; không dùng "tiếp tục sử dụng app" hay ô bật sẵn thay cho đồng ý.
+- Quy trình yêu cầu của chủ thể: Nhận qua app, email hoặc tổng đài; xác minh danh tính qua OTP trước khi xử lý; owner Trưởng bảo mật dữ liệu chịu hạn phản hồi 2 ngày làm việc; thực hiện trong 10–20 ngày tùy loại yêu cầu (Nghị định 356/2025 Điều 5); xem chi tiết ngay-06/ban-do-muc-dich.csv.
+- Danh sách các chặng chuyển dữ liệu ra nước ngoài: (1) kho_tai_xe → FaceCheck Pte. Ltd. (Singapore): ảnh khuôn mặt và CCCD — hồ sơ Mẫu 09 đang lập, chưa nộp. (2) kho_tai_xe → sao_luu_dam_may (vùng Singapore): toàn bộ dữ liệu tài xế — hồ sơ Mẫu 09 đang lập, chưa nộp. Hạn nộp: 60 ngày kể từ ngày đầu tiên chuyển.
+- DPIA đã làm cho FaceCheck và SafeScore: kết luận CHAP_NHAN_CO_DIEU_KIEN; rủi ro còn lại cao nhất điểm 3 (ảnh lộ từ nhà cung cấp sau biện pháp hợp đồng và xóa trong 24 giờ); người ký Trưởng vận hành tài xế và Trưởng pháp chế dữ liệu; xem ngay-06/dpia.md.
+- Kỹ thuật tăng cường quyền riêng tư cho dữ liệu chia sẻ và công bố: k-ẩn danh k ≥ 3 cho bảng công bố chuyến đi; nhóm tuổi theo khoảng 10 năm; không chia sẻ dữ liệu chi tiết từng người khi số người trong nhóm < 3; xem ngay-06/khai-quat.json.
+- Nhân sự bảo vệ dữ liệu cá nhân: Trưởng pháp chế dữ liệu (DPO) nhận mọi báo cáo vi phạm nội bộ; vi phạm phải báo tài xế trong 72 giờ và báo A05 (Bộ Công an) theo Mẫu số 11 trong 72 giờ (Nghị định 356/2025 Điều 29).

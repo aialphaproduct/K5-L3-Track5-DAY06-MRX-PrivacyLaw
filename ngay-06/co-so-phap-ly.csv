@@ -1,9 +1,9 @@
 ma,hoat_dong,ket_luan,co_so,nguyen_tac,ly_do
-H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",,,,
-H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô “nhận tiếp thị”,,,,
-H3,"Đọc danh bạ của khách để gợi ý “mời bạn bè”, ô cho phép bật sẵn",,,,
-H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,,,,
-H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,,,,
-H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, “phòng khi cần”",,,,
-H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",,,,
-H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,,,,
+H1,"Dùng vị trí đón, trả để ghép tài xế và tính cước",DUOC,THOA_THUAN,DUNG_MUC_DICH;TOI_THIEU,Việc dùng vị trí để ghép tài xế và tính cước nằm trong thỏa thuận dịch vụ mà khách đã ký kết với CaseCo khi đăng ký tài khoản (Điều 19.1.d); dữ liệu chỉ dùng đủ để vận hành chuyến đi.
+H2,Gửi SMS khuyến mãi theo lịch sử chuyến cho khách chưa bật ô "nhận tiếp thị",KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,Khách chưa bật ô nhận tiếp thị nghĩa là chưa đồng ý; không có cơ sở nào khác trong Điều 19 cho phép gửi quảng cáo; vi phạm nguyên tắc đúng mục đích.
+H3,"Đọc danh bạ của khách để gợi ý ""mời bạn bè"", ô cho phép bật sẵn",KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,Ô bật sẵn không phải hành động khẳng định rõ ràng (Luật 91 Điều 9 khoản 2); sự đồng ý không hợp lệ; không có cơ sở thay thế.
+H4,Cung cấp hành trình một chuyến cho cơ quan điều tra theo văn bản yêu cầu,DUOC,KHAN_CAP_AN_NINH,DUNG_MUC_DICH;TRACH_NHIEM,Cơ quan điều tra gửi văn bản yêu cầu hợp pháp; CaseCo có nghĩa vụ cung cấp theo Điều 19.1.b; chỉ cung cấp đúng phạm vi yêu cầu.
+H5,Bán lịch sử chuyến cho công ty bảo hiểm để họ định giá phí xe,KHONG,KHONG_CO,DUNG_MUC_DICH;TRACH_NHIEM,Khách không đồng ý cho bán dữ liệu; không thuộc bất kỳ trường hợp nào trong Điều 19; mục đích hoàn toàn khác với mục đích thu thập ban đầu.
+H6,"Giữ ảnh khuôn mặt tài xế vô thời hạn sau khi tài xế nghỉ, ""phòng khi cần""",KHONG,KHONG_CO,LUU_CO_THOI_HAN;TRACH_NHIEM,Giữ dữ liệu sinh trắc học sau khi quan hệ lao động chấm dứt là vi phạm nguyên tắc lưu có thời hạn; không có cơ sở pháp lý rõ ràng; mục đích mơ hồ không đủ căn cứ.
+H7,"Dùng số chuyến đã gộp theo quận, không còn từng người, để điều phối xe",DUOC,THOA_THUAN,DUNG_MUC_DICH;TOI_THIEU,Dữ liệu đã được ẩn danh hóa (gộp cấp quận, không còn định danh cá nhân); không còn là dữ liệu cá nhân theo Luật 91; điều phối xe là mục đích vận hành hợp pháp.
+H8,Khách bấm SOS: gửi vị trí thời gian thực của chuyến cho người thân,DUOC,BAO_VE_TINH_MANG,DUNG_MUC_DICH;TRACH_NHIEM,Khách chủ động bấm SOS nghĩa là đang trong tình huống khẩn cấp; chia sẻ vị trí để bảo vệ tính mạng sức khỏe là cơ sở hợp pháp theo Điều 19.1.a; phạm vi chỉ trong chuyến đi đang diễn ra.
