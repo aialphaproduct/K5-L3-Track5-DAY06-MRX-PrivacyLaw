@@ -42,7 +42,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 - Điều học được: k-ẩn danh chỉ bảo đảm mỗi người lẫn trong ít nhất k người, nhưng chưa đủ an toàn: nhóm 30–39 · Quận 3 · Nữ đạt k = 3 mà cả ba cùng đến Bệnh viện Ung bướu (l = 1), nên phải kiểm thêm l-đa dạng và không công bố điểm đến nhạy cảm. Mình cũng học được rằng tài xế không quét mặt thì không nhận được chuyến nên đồng ý không tự nguyện; mỗi mục đích phải có cơ sở riêng, và mục đích chỉ nhắc qua một câu như việc FaceCheck dùng ảnh huấn luyện mô hình vẫn phải tách ra và có thể không có cơ sở nào.
 ### @aialphaproduct
 
-- Việc đã làm: Điền đầy đủ 8 hoạt động cơ sở pháp lý, 4 màn hình đồng ý, bản đồ 9 hệ thống, luồng dữ liệu 9 bước, 5 mục đích DPIA, 6 rủi ro, dpia.md đầy đủ, lab-6.md, capstone DPIA và mục Ngày 6 của Charter.
+- Việc đã làm: Phụ trách issue #3: làm `ban-do-muc-dich.csv` cho 9 hệ thống và thêm bản sao `file_excel_doi_tac` mà lineage cho thấy (nhân viên xuất Excel gửi đối tác bảo hiểm); chạy `kiem_yeu_cau.py` và ghi hạn, tình trạng của Y02, Y05, Y06, Y08 cùng các hệ thống phải giữ khi khách Y02 đòi xóa trong `lab-6.md`; vẽ `luong-du-lieu.csv` 9 mũi tên với hai chặng ra Singapore (API FaceCheck, sao lưu hằng đêm); chạy `python3 -m labkit` và đẩy `ket-qua/dpia-tom-tat.md`. Ngoài ra làm bản nháp đầu (có trợ lý AI hỗ trợ) cho toàn bộ Lab 6 và capstone để nhóm chia nhau rà soát theo issue #2–#5, và làm slide demo `docs/lab/demo-ngay-6.html`. (Mục này nhóm cập nhật cho khớp issue #3 trước hạn nộp; @aialphaproduct có thể sửa lại.)
 - Điều học được: Cùng một loại dữ liệu (vị trí) nhưng mục đích khác nhau (vận hành chuyến vs. bán cho bảo hiểm) dẫn đến cơ sở pháp lý hoàn toàn khác nhau; không có "một đồng ý bao phủ tất cả" trong Luật 91/2025.
 ### @dungtran16042003-afk
 
